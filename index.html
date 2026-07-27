@@ -56,7 +56,7 @@
 
   /* ---------- Decision tree (Tab 1) ---------- */
   .question-top { margin-top: 4px; text-align: center; font-size: 22px; font-weight: 800; position: relative; z-index: 2; }
-  .canvas { position: relative; height: 700px; margin-top: 8px; min-width: 1400px; }
+  .canvas { position: relative; height: 800px; margin-top: 8px; min-width: 1400px; }
   .canvas-scroll { overflow-x: auto; padding-bottom: 4px; }
   .box { position: absolute; background: var(--white); border: 2px solid var(--border); box-shadow: var(--shadow); padding: 10px 14px; z-index: 2; }
   .decision { display: flex; gap: 10px; align-items: flex-start; }
@@ -218,15 +218,15 @@
           <path d="M795 80 L860 80" marker-end="url(#arrow)" />
           <line x1="815" y1="235" x2="900" y2="235" marker-end="url(#arrow)" />
           <path d="M238 194 L280 194" marker-end="url(#arrow)" />
-          <line x1="570" y1="310" x2="570" y2="352" marker-end="url(#arrow)" />
-          <line x1="815" y1="465" x2="900" y2="465" marker-end="url(#arrow)" />
-          <line x1="815" y1="660" x2="900" y2="660" marker-end="url(#arrow)" />
+          <line x1="570" y1="390" x2="570" y2="415" marker-end="url(#arrow)" />
+          <line x1="815" y1="528" x2="900" y2="528" marker-end="url(#arrow)" />
+          <line x1="815" y1="723" x2="900" y2="723" marker-end="url(#arrow)" />
           <line x1="1028" y1="253" x2="1028" y2="288" />
           <line x1="1028" y1="288" x2="1172" y2="288" />
           <line x1="1095" y1="288" x2="1095" y2="368" />
-          <line x1="1028" y1="485" x2="1028" y2="520" />
-          <line x1="1028" y1="520" x2="1172" y2="520" />
-          <line x1="1095" y1="520" x2="1095" y2="601" />
+          <line x1="1028" y1="548" x2="1028" y2="583" />
+          <line x1="1028" y1="583" x2="1172" y2="583" />
+          <line x1="1095" y1="583" x2="1095" y2="664" />
         </svg>
         <div class="box decision" style="left: 280px; top: 50px; width: 515px; min-height: 92px;">
           <div class="check">☑</div>
@@ -250,13 +250,13 @@
           </div>
         </div>
         <div class="label" style="left: 846px; top: 212px;">Ja</div>
-        <div class="label" style="left: 548px; top: 318px;">Nein</div>
+        <div class="label" style="left: 548px; top: 396px;">Nein</div>
         <div class="green-box" style="left: 900px; top: 193px; width: 402px; height: 60px;"><span><button type="button" class="term" data-term="meldepflicht" style="color:#fff; border-bottom-color:rgba(255,255,255,0.7);">Meldepflicht</button>: aktiv ausgenutzte Schwachstelle</span></div>
         <div class="small-note" style="left: 1148px; top: 132px; width: 185px;">Meldung über <button type="button" class="term" data-term="enisa-srp">ENISA-Plattform</button><br>/ zuständiges <button type="button" class="term" data-term="csirt">CSIRT</button></div>
         <div class="deadline-green" style="left: 900px; top: 282px; width: 128px; height: 86px;"><span><button type="button" class="term" data-term="fruehwarnung" style="border-bottom-color:rgba(95,143,104,0.6);">24h<br>Frühwarnung</button></span></div>
         <div class="deadline-green" style="left: 1036px; top: 282px; width: 118px; height: 86px;"><span><button type="button" class="term" data-term="meldung-72h" style="border-bottom-color:rgba(95,143,104,0.6);">72h<br>Meldung</button></span></div>
         <div class="report-box report-green" style="left: 1172px; top: 282px; width: 178px; height: 86px;"><span><button type="button" class="term" data-term="abschlussbericht" style="border-bottom-color:rgba(95,143,104,0.6);">Abschlussbericht</button><br>spätestens 14 Tage<br>nach Korrektur-/<br>Abhilfemaßnahme</span></div>
-        <div class="box" style="left: 312px; top: 352px; width: 503px; min-height: 155px;">
+        <div class="box" style="left: 312px; top: 415px; width: 503px; min-height: 155px;">
           <p class="simple-headline"><span class="normal">Liegt ein</span> <button type="button" class="term" data-term="schwerwiegender-vorfall">schwerwiegender Vorfall</button> <span class="normal">mit Auswirkung</span><br><span class="normal">auf die Sicherheit des Produkts vor?</span></p>
           <ul class="bullets" style="margin-top: 12px;">
             <li>Beeinträchtigung von <button type="button" class="term" data-term="schutzziele">Verfügbarkeit, Authentizität, Integrität oder Vertraulichkeit</button> wichtiger Daten/Funktionen</li>
@@ -266,13 +266,13 @@
             <li>kompromittierter <button type="button" class="term" data-term="build-prozess">Build-/Update-Prozess</button> mit Downstream-Risiko</li>
           </ul>
         </div>
-        <div class="label" style="left: 846px; top: 442px;">Ja</div>
-        <div class="label" style="left: 846px; top: 636px;">Nein</div>
-        <div class="orange-box" style="left: 900px; top: 425px; width: 405px; height: 60px;"><span><button type="button" class="term" data-term="meldepflicht" style="color:#fff; border-bottom-color:rgba(255,255,255,0.7);">Meldepflicht</button>: schwerwiegender Vorfall</span></div>
-        <div class="deadline-orange" style="left: 900px; top: 515px; width: 128px; height: 86px;"><span><button type="button" class="term" data-term="fruehwarnung" style="border-bottom-color:rgba(182,114,32,0.6);">24h<br>Frühwarnung</button></span></div>
-        <div class="deadline-orange" style="left: 1036px; top: 515px; width: 118px; height: 86px;"><span><button type="button" class="term" data-term="meldung-72h" style="border-bottom-color:rgba(182,114,32,0.6);">72h<br>Meldung</button></span></div>
-        <div class="report-box report-orange" style="left: 1172px; top: 515px; width: 178px; height: 86px;"><span>Abschlussbericht<br>innerhalb eines<br>Monats nach<br>Incident-Meldung</span></div>
-        <div class="gray-box" style="left: 900px; top: 624px; width: 431px; height: 64px; background: #8b8684;"><span>Keine CRA-Meldung nach Art. 14 ausgelöst</span></div>
+        <div class="label" style="left: 846px; top: 505px;">Ja</div>
+        <div class="label" style="left: 846px; top: 699px;">Nein</div>
+        <div class="orange-box" style="left: 900px; top: 488px; width: 405px; height: 60px;"><span><button type="button" class="term" data-term="meldepflicht" style="color:#fff; border-bottom-color:rgba(255,255,255,0.7);">Meldepflicht</button>: schwerwiegender Vorfall</span></div>
+        <div class="deadline-orange" style="left: 900px; top: 578px; width: 128px; height: 86px;"><span><button type="button" class="term" data-term="fruehwarnung" style="border-bottom-color:rgba(182,114,32,0.6);">24h<br>Frühwarnung</button></span></div>
+        <div class="deadline-orange" style="left: 1036px; top: 578px; width: 118px; height: 86px;"><span><button type="button" class="term" data-term="meldung-72h" style="border-bottom-color:rgba(182,114,32,0.6);">72h<br>Meldung</button></span></div>
+        <div class="report-box report-orange" style="left: 1172px; top: 578px; width: 178px; height: 86px;"><span>Abschlussbericht<br>innerhalb eines<br>Monats nach<br>Incident-Meldung</span></div>
+        <div class="gray-box" style="left: 900px; top: 687px; width: 431px; height: 64px; background: #8b8684;"><span>Keine CRA-Meldung nach Art. 14 ausgelöst</span></div>
       </section>
       </div>
       <section class="footer-band">
