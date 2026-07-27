@@ -4,6 +4,14 @@ Eine interaktive Single-File-HTML-Übersicht zum Cyber Resilience Act (CRA), Ver
 
 **Live-Demo:** https://www.perplexity.ai/computer/a/cra-compliance-cockpit-Ii_aliqRSpeNavCh3WCVXA
 
+## GitHub Pages
+
+Die aktuelle Version aus dem `main`-Branch ist zusätzlich dauerhaft unter GitHub Pages erreichbar:
+
+**https://vieten-dev.github.io/cra-compliance-cockpit/**
+
+Jeder Push auf `main` aktualisiert diese Seite automatisch — kein separater Deploy-Schritt nötig.
+
 ## Inhalt
 
 - **Entscheidungsbaum Art. 14** — klickbarer Entscheidungsbaum mit Begriffserklärungen (Sprechblasen-Tooltip direkt über dem angeklickten Begriff)
