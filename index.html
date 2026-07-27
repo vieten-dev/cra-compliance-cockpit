@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRA Compliance-Cockpit – Art. 14 Entscheidungsbaum &amp; Übersichten</title>
+<style>
+  :root {
+    --bg: #edf2f2;
+    --text: #0b2f39;
+    --line: #6a9098;
+    --border: #6a9098;
+    --white: #ffffff;
+    --gray: #8a8583;
+    --green: #5f9f74;
+    --green-soft: #eaf5ee;
+    --orange: #d9861f;
+    --orange-soft: #fbf1e3;
+    --teal: #3e8193;
+    --teal-dark: #2b5f6d;
+    --teal-soft: #e3eef0;
+    --danger: #b23b54;
+    --shadow: 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-md: 0 10px 28px rgba(11,47,57,0.14);
+    --radius: 10px;
+    --focus: 3px solid #1b6b7d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; }
+  .page { width: min(1480px, 100%); margin: 0 auto; padding: 26px 34px 40px; position: relative; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  .subtitle { font-size: 20px; margin-top: 6px; color: #081f26; font-weight: 400; max-width: 900px; }
+  .stand-note { margin-top: 10px; font-size: 14px; color: #3f5b62; }
+
+  /* ---------- Tabs ---------- */
+  .tabbar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+    border-bottom: 2px solid #c3d3d6; padding-bottom: 0;
+  }
+  .tab-btn {
+    appearance: none; border: 2px solid transparent; background: transparent; color: #33555e;
+    font-family: inherit; font-size: 15px; font-weight: 700; padding: 12px 18px 10px;
+    cursor: pointer; border-radius: 8px 8px 0 0; position: relative; top: 2px;
+  }
+  .tab-btn:hover { background: #dbe8ea; }
+  .tab-btn[aria-selected="true"] {
+    background: var(--white); border-color: #c3d3d6; border-bottom-color: var(--white);
+    color: var(--teal-dark);
+  }
+  .tab-btn:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .tabpanel { display: none; padding-top: 24px; }
+  .tabpanel.active { display: block; }
+  .panel-intro { font-size: 16px; color: #234249; max-width: 980px; margin: 0 0 20px; line-height: 1.5; }
+  .panel-intro strong { color: var(--teal-dark); }
+
+  /* ---------- Decision tree (Tab 1) ---------- */
+  .question-top { margin-top: 4px; text-align: center; font-size: 22px; font-weight: 800; position: relative; z-index: 2; }
+  .canvas { position: relative; height: 700px; margin-top: 8px; min-width: 1400px; }
+  .canvas-scroll { overflow-x: auto; padding-bottom: 4px; }
+  .box { position: absolute; background: var(--white); border: 2px solid var(--border); box-shadow: var(--shadow); padding: 10px 14px; z-index: 2; }
+  .decision { display: flex; gap: 10px; align-items: flex-start; }
+  .check { width: 24px; height: 24px; border: 2px solid #8aa4aa; display: grid; place-items: center; color: #5b7c83; font-size: 18px; flex: 0 0 24px; line-height: 1; margin-top: 2px; }
+  .decision .content { flex: 1; }
+  .decision .headline, .simple-headline { font-size: 22px; line-height: 1.15; font-weight: 800; margin: 0; color: #111; }
+  .decision .headline .normal, .simple-headline .normal { font-weight: 400; }
+  .bullets { margin: 12px 0 0 0; padding-left: 20px; font-size: 17px; line-height: 1.16; color: #111; }
+  .bullets li { margin-bottom: 3px; }
+  .gray-box, .green-box, .orange-box, .deadline-green, .deadline-orange, .report-box, .small-note, .label { position: absolute; z-index: 2; }
+  .gray-box, .green-box, .orange-box { display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow); }
+  .gray-box { background: var(--gray); color: #fff; font-size: 20px; font-weight: 500; padding: 10px 16px; }
+  .green-box { background: var(--green); color: #fff; font-size: 20px; font-weight: 800; padding: 10px 16px; }
+  .orange-box { background: var(--orange); color: #fff; font-size: 19px; font-weight: 800; padding: 10px 16px; }
+  .deadline-green, .deadline-orange, .report-box { background: #f6f7f7; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow); font-size: 19px; line-height: 1.1; padding: 12px 14px; border: 2px solid currentColor; }
+  .deadline-green > span, .deadline-orange > span, .report-box > span, .green-box > span, .orange-box > span, .gray-box > span { display: block; width: 100%; }
+  .report-box { font-size: 13px; line-height: 1.22; padding: 8px 10px; }
+  .deadline-green, .report-green { color: #5f8f68; }
+  .deadline-orange, .report-orange { color: #b67220; }
+  .small-note { background: #f1f3f3; border: 1.5px solid #8b9395; padding: 8px 10px; font-size: 15px; line-height: 1.15; color: #111; }
+  .label { font-size: 20px; color: #222; }
+  .footer-band { margin-top: 8px; background: var(--teal); color: #fff; padding: 14px 18px 16px; border-radius: var(--radius); }
+  .footer-band h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.1; }
+  .footer-band ul { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.2; }
+  .footer-note { margin-top: 10px; font-size: 14px; color: #234249; }
+  svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; }
+  .lines path, .lines line { stroke: var(--line); stroke-width: 2.5; fill: none; stroke-linecap: square; stroke-linejoin: miter; }
+
+  /* ---------- Clickable keyword terms + speech-bubble tooltip ---------- */
+  .term {
+    appearance: none; border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit;
+    cursor: pointer; text-decoration: none; border-bottom: 2px dotted var(--teal); position: relative;
+  }
+  .term:hover { background: var(--teal-soft); }
+  .term[aria-expanded="true"] { background: var(--teal-soft); border-bottom-color: var(--teal-dark); }
+  .term:focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+  #term-tooltip {
+    position: absolute; z-index: 60; max-width: 340px; min-width: 220px;
+    background: var(--white); color: var(--text); border: 2px solid var(--teal);
+    border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow-md);
+    opacity: 0; visibility: hidden; transform: translateY(4px);
+    transition: opacity 140ms ease, transform 140ms ease;
+    font-size: 14.5px; line-height: 1.42;
+  }
+  #term-tooltip.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+  #term-tooltip .tt-title { display: block; font-weight: 800; font-size: 15px; margin-bottom: 6px; color: var(--teal-dark); }
+  #term-tooltip .tt-body { display: block; }
+  #term-tooltip .tt-meta { display: block; margin-top: 8px; font-size: 12.5px; color: #5b7c83; }
+  #term-tooltip .tt-close {
+    position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 6px;
+    border: 0; background: transparent; color: #5b7c83; font-size: 16px; line-height: 1; cursor: pointer;
+  }
+  #term-tooltip .tt-close:hover { background: var(--teal-soft); }
+  #term-tooltip::after {
+    content: ""; position: absolute; left: var(--arrow-left, 24px); width: 16px; height: 16px;
+    background: var(--white); border: 2px solid var(--teal); transform: translateX(-50%) rotate(45deg);
+  }
+  #term-tooltip:not(.below)::after { bottom: -9px; border-top: none; border-left: none; }
+  #term-tooltip.below::after { top: -9px; border-bottom: none; border-right: none; }
+
+  /* ---------- Generic content styles for other tabs ---------- */
+  .card-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--white); border: 2px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--teal-dark); }
+  .card p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; }
+  .card ul { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.5; }
+  .card.accent-green { border-color: var(--green); background: var(--green-soft); }
+  .card.accent-orange { border-color: var(--orange); background: var(--orange-soft); }
+  .card.accent-teal { border-color: var(--teal); background: var(--teal-soft); }
+  .card.accent-gray { border-color: var(--gray); background: #f2f1f0; }
+  .badge {
+    display: inline-block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+    padding: 3px 9px; border-radius: 999px; background: var(--teal); color: #fff; margin-bottom: 8px;
+  }
+  .badge.green { background: var(--green); }
+  .badge.orange { background: var(--orange); }
+  .badge.gray { background: var(--gray); }
+
+  .table-scroll { overflow-x: auto; margin-top: 6px; border-radius: var(--radius); box-shadow: var(--shadow); }
+  table.data-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14.5px; background: var(--white); }
+  table.data-table th, table.data-table td { border: 1px solid #d7e2e4; padding: 10px 12px; text-align: left; vertical-align: top; }
+  table.data-table th { background: var(--teal); color: #fff; font-weight: 700; }
+  table.data-table tr:nth-child(even) td { background: #f7fafa; }
+
+  .timeline { position: relative; margin-top: 10px; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 3px; background: var(--teal); border-radius: 2px; }
+  .tl-item { position: relative; margin-bottom: 22px; padding-left: 20px; }
+  .tl-item::before { content: ""; position: absolute; left: -28px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--white); border: 3px solid var(--teal); }
+  .tl-item.done::before { background: var(--teal); }
+  .tl-date { font-weight: 800; color: var(--teal-dark); font-size: 15px; }
+  .tl-title { font-weight: 700; margin: 2px 0 4px; }
+  .tl-desc { font-size: 14.5px; color: #234249; line-height: 1.5; max-width: 820px; }
+
+  .sources { margin-top: 26px; padding-top: 14px; border-top: 1px solid #c9d6d8; font-size: 12.5px; color: #4c6a71; }
+  .sources h4 { margin: 0 0 6px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #33555e; }
+  .sources ol { margin: 0; padding-left: 18px; }
+  .sources li { margin-bottom: 3px; }
+  .sources a { color: var(--teal-dark); text-decoration: underline; word-break: break-all; }
+
+  .glossary-search {
+    width: 100%; max-width: 420px; padding: 10px 14px; font-size: 15px; border: 2px solid var(--border);
+    border-radius: 8px; margin-bottom: 18px; font-family: inherit;
+  }
+  .glossary-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .gloss-card { background: var(--white); border: 2px solid #d7e2e4; border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .gloss-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--teal-dark); }
+  .gloss-card p { margin: 0; font-size: 14px; line-height: 1.45; }
+  .gloss-card.hidden { display: none; }
+  .glossary-empty { display: none; padding: 24px 4px; color: #3f5b62; font-size: 15px; }
+  .glossary-empty.visible { display: block; }
+
+  .raci-note { background: var(--teal-soft); border: 2px solid var(--teal); border-radius: var(--radius); padding: 16px 18px; margin-top: 8px; }
+  .raci-note h3 { margin: 0 0 8px; font-size: 16px; color: var(--teal-dark); }
+  .raci-note ul { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; }
+
+  @media (max-width: 1400px) { .canvas-scroll { overflow-x: auto; } }
+  @media (max-width: 760px) {
+    .page { padding: 18px 16px 30px; }
+    h1 { font-size: 28px; }
+    .subtitle { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <h1>CRA Compliance-Cockpit</h1>
+    <div class="subtitle">Entscheidungsbaum zu Art. 14 mit klickbaren Begriffserklärungen, plus ergänzende Übersichten zu Zeitstrahl, Produktklassen, Herstellerpflichten und Parallelpflichten (NIS2 / DORA / KI-VO / Digital Omnibus).</div>
+    <div class="stand-note">Rechtsstand: Verordnung (EU) 2024/2847 · Redaktionsstand Juli 2026 · ersetzt keine Rechtsberatung.</div>
+
+    <nav class="tabbar" role="tablist" aria-label="CRA-Übersichten">
+      <button class="tab-btn" role="tab" id="tab-btn-baum" aria-controls="tab-baum" aria-selected="true">Entscheidungsbaum Art. 14</button>
+      <button class="tab-btn" role="tab" id="tab-btn-zeit" aria-controls="tab-zeit" aria-selected="false" tabindex="-1">Zeitstrahl</button>
+      <button class="tab-btn" role="tab" id="tab-btn-klassen" aria-controls="tab-klassen" aria-selected="false" tabindex="-1">Produktklassen</button>
+      <button class="tab-btn" role="tab" id="tab-btn-pflichten" aria-controls="tab-pflichten" aria-selected="false" tabindex="-1">Herstellerpflichten &amp; SBOM</button>
+      <button class="tab-btn" role="tab" id="tab-btn-omnibus" aria-controls="tab-omnibus" aria-selected="false" tabindex="-1">Omnibus &amp; Parallelpflichten</button>
+      <button class="tab-btn" role="tab" id="tab-btn-glossar" aria-controls="tab-glossar" aria-selected="false" tabindex="-1">Glossar</button>
+    </nav>
+
+    <!-- ============ TAB 1: ENTSCHEIDUNGSBAUM ============ -->
+    <section id="tab-baum" class="tabpanel active" role="tabpanel" aria-labelledby="tab-btn-baum">
+      <p class="panel-intro">Klicke auf die <strong>unterstrichenen Begriffe</strong> im Baum – die Erklärung erscheint als Sprechblase direkt über dem Wort.</p>
+      <div class="question-top">Sicherheitsereignis, Schwachstelle oder Incident-Hinweis bekannt geworden?</div>
+      <div class="canvas-scroll">
+      <section class="canvas" aria-label="CRA Art. 14 Entscheidungsbaum">
+        <svg class="lines" viewBox="0 0 1366 700" aria-hidden="true">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L10,5 L0,10 z" fill="#6a9098"></path>
+            </marker>
+          </defs>
+          <line x1="570" y1="8" x2="570" y2="50" marker-end="url(#arrow)" />
+          <path d="M120 153 L120 180 L285 180" marker-end="url(#arrow)" />
+          <path d="M285 180 L285 115 L280 115" />
+          <line x1="570" y1="120" x2="570" y2="175" marker-end="url(#arrow)" />
+          <path d="M795 80 L860 80" marker-end="url(#arrow)" />
+          <line x1="815" y1="235" x2="900" y2="235" marker-end="url(#arrow)" />
+          <path d="M238 194 L280 194" marker-end="url(#arrow)" />
+          <line x1="570" y1="310" x2="570" y2="352" marker-end="url(#arrow)" />
+          <line x1="815" y1="465" x2="900" y2="465" marker-end="url(#arrow)" />
+          <line x1="815" y1="660" x2="900" y2="660" marker-end="url(#arrow)" />
+          <line x1="1028" y1="253" x2="1028" y2="288" />
+          <line x1="1028" y1="288" x2="1172" y2="288" />
+          <line x1="1095" y1="288" x2="1095" y2="368" />
+          <line x1="1028" y1="485" x2="1028" y2="520" />
+          <line x1="1028" y1="520" x2="1172" y2="520" />
+          <line x1="1095" y1="520" x2="1095" y2="601" />
+        </svg>
+        <div class="box decision" style="left: 280px; top: 50px; width: 515px; min-height: 92px;">
+          <div class="check">☑</div>
+          <div class="content"><p class="headline"><span class="normal">Bezieht sich der Sachverhalt auf ein</span> <button type="button" class="term" data-term="pde">Produkt mit digitalen Elementen</button><br><span class="normal">im</span> <button type="button" class="term" data-term="anwendungsbereich">CRA-Anwendungsbereich</button><span class="normal">?</span></p></div>
+        </div>
+        <div class="label" style="left: 820px; top: 62px;">Nein</div>
+        <div class="label" style="left: 558px; top: 144px;">Ja</div>
+        <div class="label" style="left: 76px; top: 118px;">Nein</div>
+        <div class="gray-box" style="left: 890px; top: 54px; width: 228px; height: 76px;"><span>Keine CRA-Meldung</span></div>
+        <div class="gray-box" style="left: 16px; top: 154px; width: 220px; height: 76px; line-height: 1.05;"><span>Keine CRA-Meldung<br>nach Art. 14</span></div>
+        <div class="box decision" style="left: 280px; top: 175px; width: 535px; min-height: 145px;">
+          <div class="check">☑</div>
+          <div class="content">
+            <p class="headline"><span class="normal">Gibt es verlässliche Hinweise auf</span> <button type="button" class="term" data-term="aktive-ausnutzung">aktive Ausnutzung</button><br><span class="normal">einer</span> <button type="button" class="term" data-term="schwachstelle">Schwachstelle</button><span class="normal">?</span></p>
+            <ul class="bullets">
+              <li><button type="button" class="term" data-term="ioc">Exploit-Telemetrie / IOCs</button></li>
+              <li>forensischer Nachweis eines ausgenutzten <button type="button" class="term" data-term="cve">CVE</button></li>
+              <li><button type="button" class="term" data-term="exploit-techniken">Auth-Bypass, Privilege Escalation oder RCE</button> im Feld</li>
+              <li>reproduzierbare Kundenmeldungen mit Angriffsspuren</li>
+            </ul>
+          </div>
+        </div>
+        <div class="label" style="left: 846px; top: 212px;">Ja</div>
+        <div class="label" style="left: 548px; top: 318px;">Nein</div>
+        <div class="green-box" style="left: 900px; top: 193px; width: 402px; height: 60px;"><span><button type="button" class="term" data-term="meldepflicht" style="color:#fff; border-bottom-color:rgba(255,255,255,0.7);">Meldepflicht</button>: aktiv ausgenutzte Schwachstelle</span></div>
+        <div class="small-note" style="left: 1148px; top: 132px; width: 185px;">Meldung über <button type="button" class="term" data-term="enisa-srp">ENISA-Plattform</button><br>/ zuständiges <button type="button" class="term" data-term="csirt">CSIRT</button></div>
+        <div class="deadline-green" style="left: 900px; top: 282px; width: 128px; height: 86px;"><span><button type="button" class="term" data-term="fruehwarnung" style="border-bottom-color:rgba(95,143,104,0.6);">24h<br>Frühwarnung</button></span></div>
+        <div class="deadline-green" style="left: 1036px; top: 282px; width: 118px; height: 86px;"><span><button type="button" class="term" data-term="meldung-72h" style="border-bottom-color:rgba(95,143,104,0.6);">72h<br>Meldung</button></span></div>
+        <div class="report-box report-green" style="left: 1172px; top: 282px; width: 178px; height: 86px;"><span><button type="button" class="term" data-term="abschlussbericht" style="border-bottom-color:rgba(95,143,104,0.6);">Abschlussbericht</button><br>spätestens 14 Tage<br>nach Korrektur-/<br>Abhilfemaßnahme</span></div>
+        <div class="box" style="left: 312px; top: 352px; width: 503px; min-height: 155px;">
+          <p class="simple-headline"><span class="normal">Liegt ein</span> <button type="button" class="term" data-term="schwerwiegender-vorfall">schwerwiegender Vorfall</button> <span class="normal">mit Auswirkung</span><br><span class="normal">auf die Sicherheit des Produkts vor?</span></p>
+          <ul class="bullets" style="margin-top: 12px;">
+            <li>Beeinträchtigung von <button type="button" class="term" data-term="schutzziele">Verfügbarkeit, Authentizität, Integrität oder Vertraulichkeit</button> wichtiger Daten/Funktionen</li>
+            <li>Manipulation von <button type="button" class="term" data-term="firmware-update">Firmware, Update-Mechanismus oder Signaturen</button></li>
+            <li>Offenlegung sensibler Zugangsdaten oder Schlüsselmaterialien</li>
+            <li>Einschleusung oder Ausführung von <button type="button" class="term" data-term="schadcode">Schadcode</button> im Produkt oder in Systemen des Nutzers</li>
+            <li>kompromittierter <button type="button" class="term" data-term="build-prozess">Build-/Update-Prozess</button> mit Downstream-Risiko</li>
+          </ul>
+        </div>
+        <div class="label" style="left: 846px; top: 442px;">Ja</div>
+        <div class="label" style="left: 846px; top: 636px;">Nein</div>
+        <div class="orange-box" style="left: 900px; top: 425px; width: 405px; height: 60px;"><span><button type="button" class="term" data-term="meldepflicht" style="color:#fff; border-bottom-color:rgba(255,255,255,0.7);">Meldepflicht</button>: schwerwiegender Vorfall</span></div>
+        <div class="deadline-orange" style="left: 900px; top: 515px; width: 128px; height: 86px;"><span><button type="button" class="term" data-term="fruehwarnung" style="border-bottom-color:rgba(182,114,32,0.6);">24h<br>Frühwarnung</button></span></div>
+        <div class="deadline-orange" style="left: 1036px; top: 515px; width: 118px; height: 86px;"><span><button type="button" class="term" data-term="meldung-72h" style="border-bottom-color:rgba(182,114,32,0.6);">72h<br>Meldung</button></span></div>
+        <div class="report-box report-orange" style="left: 1172px; top: 515px; width: 178px; height: 86px;"><span>Abschlussbericht<br>innerhalb eines<br>Monats nach<br>Incident-Meldung</span></div>
+        <div class="gray-box" style="left: 900px; top: 624px; width: 431px; height: 64px; background: #8b8684;"><span>Keine CRA-Meldung nach Art. 14 ausgelöst</span></div>
+      </section>
+      </div>
+      <section class="footer-band">
+        <h2>Omnibus-/DORA-Abgleich (Kurzfassung)</h2>
+        <ul>
+          <li>Parallelpflichten prüfen: <button type="button" class="term" data-term="dora" style="color:#fff; border-bottom-color:rgba(255,255,255,0.75);">DORA</button> / <button type="button" class="term" data-term="nis2" style="color:#fff; border-bottom-color:rgba(255,255,255,0.75);">NIS2</button> / sektorale Aufsicht</li>
+          <li>Gleiche Faktenbasis und internes Triage-Template für Mehrfachmeldungen nutzen; CRA-Kriterien bleiben eigenständig. Details siehe Tab „Omnibus &amp; Parallelpflichten“.</li>
+        </ul>
+      </section>
+      <div class="footer-note">Berichtspflichten nach Art. 14 ab 11.09.2026; übrige Hauptpflichten des CRA ab 11.12.2027.</div>
+      <div class="sources">
+        <h4>Quellen</h4>
+        <ol>
+          <li><a href="https://www.eucybersecurity.org/en/article-14" target="_blank" rel="noopener">EU Cybersecurity Compliance Hub – Article 14 Vulnerability Reporting &amp; Notification Obligations</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/de/policies/cra-summary" target="_blank" rel="noopener">Europäische Kommission – Cyberresilienzgesetz: Zusammenfassung des Legislativtexts</a></li>
+          <li><a href="https://www.cyberresilienceact.eu/de/regulation.html" target="_blank" rel="noopener">cyberresilienceact.eu – Die Cyberresilienz-Verordnung</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TAB 2: ZEITSTRAHL ============ -->
+    <section id="tab-zeit" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-zeit" hidden>
+      <p class="panel-intro">Der CRA tritt stufenweise in Kraft. Die Meldepflichten aus Art. 14 gelten <strong>15 Monate vor</strong> den übrigen Hauptpflichten.</p>
+      <div class="timeline">
+        <div class="tl-item done">
+          <div class="tl-date">10. Dezember 2024</div>
+          <div class="tl-title">CRA (Verordnung (EU) 2024/2847) tritt in Kraft</div>
+          <div class="tl-desc">Veröffentlichung im Amtsblatt; Beginn der Übergangsfristen für die einzelnen Pflichtenkapitel.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">11. Juni 2026</div>
+          <div class="tl-title">Kapitel IV – Notifizierung von Konformitätsbewertungsstellen gilt</div>
+          <div class="tl-desc">Mitgliedstaaten müssen notifizierende Behörden benennen; erste notifizierte Stellen können akkreditiert werden. Zum Stand Juni 2026 war laut Fachportalen noch keine Stelle notifiziert.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">11. September 2026</div>
+          <div class="tl-title">Meldepflichten nach Art. 14 gelten – für alle Produktklassen</div>
+          <div class="tl-desc">24h-Frühwarnung, 72h-Meldung und 14-Tage-Abschlussbericht über die ENISA Single Reporting Platform; diese muss ab diesem Datum betriebsbereit sein. Gilt unabhängig von Standard-, Klasse-I/II- oder kritischer Einstufung.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">11. Dezember 2026</div>
+          <div class="tl-title">Ausreichende Zahl notifizierter Stellen soll verfügbar sein</div>
+          <div class="tl-desc">Ziel der Mitgliedstaaten, um Engpässe bei Konformitätsbewertungen für Klasse-II- und kritische Produkte vor dem Vollanwendungsdatum zu vermeiden.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">11. Dezember 2027</div>
+          <div class="tl-title">Vollständige Geltung des CRA</div>
+          <div class="tl-desc">Alle Hauptpflichten (Art. 6 ff., Anhang I Teil I &amp; II, CE-Kennzeichnung, Konformitätsbewertung, Marktüberwachung) sind einzuhalten. Ab diesem Datum dürfen nicht konforme Produkte mit digitalen Elementen nicht mehr in den Verkehr gebracht werden.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">11. Juni 2028</div>
+          <div class="tl-title">Übergangsregelung für Altzertifikate endet</div>
+          <div class="tl-desc">EU-Baumusterprüfbescheinigungen und Genehmigungsentscheidungen zu Cybersicherheitsanforderungen aus anderen Rechtsakten bleiben nur bis zu diesem Datum gültig, sofern sie nicht vorher auslaufen.</div>
+        </div>
+      </div>
+
+      <div class="card accent-teal" style="margin-top:26px;">
+        <span class="badge">Laufend zu beobachten</span>
+        <h3>Digital Omnibus &amp; harmonisierte Normen</h3>
+        <p>Am <strong>19. November 2025</strong> hat die EU-Kommission das „Digital Omnibus“-Paket vorgelegt, das unter anderem eine <strong>zentrale Meldestelle</strong> für Sicherheits- und Datenschutzvorfälle über CRA, NIS2, DORA und weitere Rechtsakte hinweg vorschlägt, um Mehrfachmeldungen zu reduzieren. Der Vorschlag befindet sich im Trilog-Verfahren – Fristen und Meldewege können sich noch ändern.</p>
+        <p>Parallel dazu ist zum Redaktionsstand (Stand: Juni 2026) noch <strong>keine harmonisierte CRA-Norm im Amtsblatt veröffentlicht</strong>, sodass die Konformitätsvermutung nach Art. 27 für keine Produktkategorie zur Verfügung steht. Am weitesten fortgeschritten sind die horizontalen EN-40000-Normen und einzelne ETSI-Produktentwürfe (Reihe EN 304 6xx).</p>
+      </div>
+
+      <div class="sources">
+        <h4>Quellen</h4>
+        <ol>
+          <li><a href="https://digital-strategy.ec.europa.eu/de/policies/cra-summary" target="_blank" rel="noopener">Europäische Kommission – Cyberresilienzgesetz: Zusammenfassung des Legislativtexts</a></li>
+          <li><a href="https://www.cyberresilienceact.eu/de/state-of-play.html" target="_blank" rel="noopener">cyberresilienceact.eu – Current state of play</a></li>
+          <li><a href="https://www.cyberresilienceact.eu/de/regulation.html" target="_blank" rel="noopener">cyberresilienceact.eu – Die Cyberresilienz-Verordnung</a></li>
+          <li><a href="https://www.eucybersecurity.org/en/article-14" target="_blank" rel="noopener">EU Cybersecurity Compliance Hub – Article 14</a></li>
+          <li><a href="https://www.squirepattonboggs.com/insights/publications/eu-digital-omnibus-a-corrective-and-pragmatic-initiative/" target="_blank" rel="noopener">Squire Patton Boggs – EU Digital Omnibus: A Corrective and Pragmatic Initiative</a></li>
+          <li><a href="https://craevidence.com/de/cra-konformitaet/status-harmonisierter-normen" target="_blank" rel="noopener">CRA Evidence – Status harmonisierter Normen</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TAB 3: PRODUKTKLASSEN ============ -->
+    <section id="tab-klassen" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-klassen" hidden>
+      <p class="panel-intro">Der CRA unterscheidet vier Risikoklassen. Die <strong>technischen Sicherheitsanforderungen (Anhang I)</strong> sind für alle Klassen identisch – es unterscheidet sich nur der <strong>Konformitätsbewertungsweg</strong>.</p>
+      <div class="card-grid">
+        <div class="card accent-gray">
+          <span class="badge gray">Standardkategorie · Art. 2 Abs. 1</span>
+          <h3>Alle übrigen Produkte mit digitalen Elementen</h3>
+          <p>Grundregel für alle vernetzten Hard- und Softwareprodukte, die keine Anhang-III- oder Anhang-IV-Funktion erfüllen.</p>
+          <ul>
+            <li>Speicherchips, mobile Apps</li>
+            <li>Smart-Lautsprecher / smarte Haushaltsgeräte</li>
+            <li>Computerspiele</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>Konformitätsweg:</strong> in der Regel Selbstbewertung durch den Hersteller (Modul A).</p>
+        </div>
+        <div class="card accent-teal">
+          <span class="badge">Wichtige Produkte · Klasse I · Art. 7 + Anhang III</span>
+          <h3>Sicherheitsrelevante Standardfunktionen</h3>
+          <ul>
+            <li>IAM-/PAM-Software und -Hardware, inkl. Authentifizierung, Zugriffskontrolle, biometrische Leser</li>
+            <li>Eigenständige und eingebettete Browser</li>
+            <li>Passwort-Manager</li>
+            <li>Anti-Malware-Software</li>
+            <li>VPN-Produkte</li>
+            <li>Netzwerkmanagement-Systeme, Router (nicht-kritische Umgebungen)</li>
+            <li>Betriebssysteme (Nicht-Klasse-II-Kontext)</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>Konformitätsweg:</strong> Selbstbewertung möglich, sofern eine harmonisierte Norm vollständig angewendet wird – sonst Beteiligung einer notifizierten Stelle.</p>
+        </div>
+        <div class="card accent-orange">
+          <span class="badge orange">Wichtige Produkte · Klasse II · Art. 7 + Anhang III</span>
+          <h3>Erhöhtes Schutzniveau</h3>
+          <ul>
+            <li>Firewalls, Intrusion-Detection- &amp; -Prevention-Systeme</li>
+            <li>Manipulationssichere Mikroprozessoren/-controller</li>
+            <li>Smartcard-Reader</li>
+            <li>Router/Modems für den Einsatz in kritischer Infrastruktur</li>
+            <li>Industrielle Automatisierungs- und Steuerungssysteme (soweit nicht Anhang IV)</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>Konformitätsweg:</strong> grundsätzlich obligatorische Beteiligung einer notifizierten Stelle (Drittprüfung).</p>
+        </div>
+        <div class="card" style="border-color:var(--danger); background:#fbebee;">
+          <span class="badge" style="background:var(--danger);">Kritische Produkte · Art. 8 + Anhang IV</span>
+          <h3>Höchstes Schutzniveau</h3>
+          <ul>
+            <li>Hardware Security Modules, Secure Elements, Smartcards</li>
+            <li>Smart-Meter-Gateways</li>
+            <li>Geräte mit Secure-Cryptoprocessor-Funktion</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>Konformitätsweg:</strong> obligatorische Zertifizierung durch eine notifizierte Stelle; konkrete Produkttypen werden über delegierte Rechtsakte (Art. 61) festgelegt.</p>
+        </div>
+      </div>
+
+      <div class="card accent-gray" style="margin-top:20px;">
+        <h3>Typische Verwechslungen</h3>
+        <ul>
+          <li>Klasse I und II sind <strong>keine eigenen Anhänge</strong>, sondern Untergruppen von Anhang III.</li>
+          <li>Anhang I enthält die Sicherheitsanforderungen für <strong>alle</strong> Klassen – nicht die Klassifizierung selbst.</li>
+          <li>„Wichtige Produkte“ = Anhang III (Klasse I + II); „Kritische Produkte“ = Anhang IV.</li>
+          <li>Selbstbewertung heißt nicht „weniger Aufwand“: Die Anforderungen aus Anhang I gelten vollständig, unabhängig vom Bewertungsweg.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h4>Quellen</h4>
+        <ol>
+          <li><a href="https://www.bihk.de/fileadmin/BIHK.de_Dateien/Webinare/IT-Sicherheit/250509-Nuernberg-CRA-Praesentation.pdf" target="_blank" rel="noopener">BIHK – Cyberresiliente Produkte unter dem CRA (Präsentation)</a></li>
+          <li><a href="https://www.ing-ism.de/magazin/cra-produktklassen-klassifizierung/" target="_blank" rel="noopener">ing-ism.de – CRA Produktklassen: Klasse I, II und hochkritisch erklärt</a></li>
+          <li><a href="https://www.encryptionconsulting.com/de/step-by-step-guide-to-cyber-resilience-act-cra-compliance/" target="_blank" rel="noopener">Encryption Consulting – Schritt-für-Schritt-Anleitung zur CRA-Compliance</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TAB 4: HERSTELLERPFLICHTEN & SBOM ============ -->
+    <section id="tab-pflichten" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-pflichten" hidden>
+      <p class="panel-intro">Anhang I gliedert sich in <strong>Teil I</strong> (Produkteigenschaften) und <strong>Teil II</strong> (Herstellerprozesse). Beide gelten für alle Produktklassen gleich.</p>
+      <div class="card-grid">
+        <div class="card accent-teal">
+          <span class="badge">Anhang I · Teil I</span>
+          <h3>Sicherheitseigenschaften des Produkts</h3>
+          <ul>
+            <li>Security by Design &amp; Secure by Default, risikobasiert (Art. 13 Abs. 3)</li>
+            <li>Marktbereitstellung ohne bekannte ausnutzbare Schwachstellen</li>
+            <li>Schutz von Vertraulichkeit, Integrität und Verfügbarkeit von Daten und Funktionen</li>
+            <li>Zugriffskontrolle inkl. Authentifizierung / Identitäts- und Zugriffsmanagement</li>
+            <li>Minimierung der Angriffsfläche, Resilienz gegen Denial-of-Service</li>
+            <li>Protokollierung sicherheitsrelevanter interner Aktivitäten</li>
+          </ul>
+        </div>
+        <div class="card accent-teal">
+          <span class="badge">Anhang I · Teil II</span>
+          <h3>Prozesse zur Schwachstellenbehandlung</h3>
+          <ul>
+            <li><strong>Software-Stückliste (SBOM)</strong> in gängigem maschinenlesbarem Format, mind. oberste Abhängigkeiten</li>
+            <li>Koordinierter Umgang mit Schwachstellenmeldungen (CVD-Prozess, angelehnt an ISO/IEC 29147 &amp; 30111)</li>
+            <li>Unverzügliche Behebung erkannter Schwachstellen, kostenlose Sicherheitsupdates während des Support-Zeitraums</li>
+            <li>Regelmäßige Sicherheitstests und Reviews über den Produktlebenszyklus</li>
+            <li>Klare Informations- und Update-Politik für Nutzer</li>
+          </ul>
+        </div>
+        <div class="card accent-orange">
+          <span class="badge orange">Support- &amp; Aufbewahrungsfristen</span>
+          <h3>Lebenszyklus-Verpflichtungen</h3>
+          <ul>
+            <li>Support-Zeitraum: mindestens <strong>5 Jahre</strong>, orientiert an erwarteter Nutzungsdauer des Produkts</li>
+            <li>Technische Dokumentation &amp; EU-Konformitätserklärung: Aufbewahrung mind. <strong>10 Jahre</strong> bzw. für die Dauer des Support-Zeitraums</li>
+            <li>Sicherstellung der Konformität bei Serienfertigung inkl. Nachverfolgung von Änderungen an Verfahren, Konzeption oder Normen</li>
+          </ul>
+        </div>
+        <div class="card accent-gray">
+          <span class="badge gray">Rollen in der Lieferkette</span>
+          <h3>Abgestufte Sorgfaltspflichten</h3>
+          <ul>
+            <li><strong>Hersteller</strong> (Art. 13): trägt die Hauptverantwortung für Konzeption, Entwicklung, Konformitätsbewertung und CE-Kennzeichnung.</li>
+            <li><strong>Importeur</strong> (Art. 19–20): prüft vor Marktbereitstellung, ob der Hersteller seine Pflichten erfüllt hat.</li>
+            <li><strong>Händler</strong> (Art. 21): prüft CE-Kennzeichnung, Begleitunterlagen und Sprache der Nutzerinformationen.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card accent-teal" style="margin-top:20px;">
+        <span class="badge">SBOM-Vertiefung</span>
+        <h3>Software Bill of Materials – Anhang I Teil II (1)</h3>
+        <p>Der CRA verpflichtet Hersteller zu einer „Software-Stückliste in einem gängigen maschinenlesbaren Format, aus der zumindest die obersten Abhängigkeiten der Produkte hervorgehen“ (z. B. SPDX oder CycloneDX). Ziel ist die Ermittlung und Dokumentation von Schwachstellen und Komponenten.</p>
+        <p>Für die Governance-/Reporting-Perspektive ist eine <strong>SBOM auf Anwendungsebene</strong> (statt reiner Komponentenlisten) sinnvoll: Sie lässt sich direkt einer Meldepflicht nach Art. 14, einem betroffenen Geschäftsprozess und einer verantwortlichen Stelle zuordnen – und liefert damit die Grundlage für ein Reporting, das sowohl CRA- als auch DORA-/NIS2-Anforderungen bedient.</p>
+      </div>
+
+      <div class="sources">
+        <h4>Quellen</h4>
+        <ol>
+          <li><a href="https://www.sit.fraunhofer.de/fileadmin/dokumente/studien_und_technical_reports/Whitepaper_CRA_EU-Cyber-Resilience-Act-Teil-II_v02c_digital.pdf" target="_blank" rel="noopener">Fraunhofer SIT – Der EU Cyber Resilience Act: Empfehlung zur Umsetzung (Teil II)</a></li>
+          <li><a href="https://www.cyberresilienceact.eu/de/annexes.html" target="_blank" rel="noopener">cyberresilienceact.eu – Anhänge I–VIII: Wesentliche Anforderungen &amp; Produktlisten</a></li>
+          <li><a href="https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03183/BSI-TR-03183-2.pdf" target="_blank" rel="noopener">BSI TR-03183-2 – Software Bill of Materials (SBOM)</a></li>
+          <li><a href="https://bahnindustrie.info/fileadmin/Leitfaeden_DE/2026_VDB_CRA-Leitfaden.pdf" target="_blank" rel="noopener">VDB CRA-Leitfaden 2026</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TAB 5: OMNIBUS & PARALLELPFLICHTEN ============ -->
+    <section id="tab-omnibus" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-omnibus" hidden>
+      <p class="panel-intro">Ein Sicherheitsvorfall kann gleichzeitig mehrere Meldepflichten auslösen. Die folgende Übersicht ordnet CRA, NIS2, DORA und die KI-Verordnung nach Fokus, Meldestelle und Fristen ein.</p>
+      <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Rahmenwerk</th>
+            <th>Wer ist adressiert?</th>
+            <th>Meldestelle</th>
+            <th>Fristen</th>
+            <th>Verhältnis zum CRA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CRA</strong> (Art. 14)</td>
+            <td>Hersteller von Produkten mit digitalen Elementen</td>
+            <td>ENISA Single Reporting Platform / nationales CSIRT</td>
+            <td>24h Frühwarnung / 72h Meldung / 14 Tage Abschlussbericht</td>
+            <td>Referenzrahmen dieser Übersicht – horizontal, produktbezogen</td>
+          </tr>
+          <tr>
+            <td><strong>NIS2</strong></td>
+            <td>Betreiber wesentlicher und wichtiger Einrichtungen</td>
+            <td>Nationales CSIRT / zuständige Behörde</td>
+            <td>24h Frühwarnung / 72h Meldung / 1 Monat Abschlussbericht</td>
+            <td>Betreiberpflicht ergänzt die Herstellerpflicht des CRA; ein einzelner Vorfall in der Lieferkette kann beide Pflichten gleichzeitig auslösen</td>
+          </tr>
+          <tr>
+            <td><strong>DORA</strong></td>
+            <td>Finanzunternehmen (IKT-Drittparteirisiko)</td>
+            <td>Zuständige nationale Aufsichtsbehörde</td>
+            <td>Erst-, Zwischen- und Abschlussmeldung, Fristen je nach Klassifizierung des IKT-Vorfalls</td>
+            <td>Finanzunternehmen müssen bei der Auswahl von IKT-Drittanbietern auf CRA-Konformität der eingesetzten Produkte achten (Register kritischer Funktionen)</td>
+          </tr>
+          <tr>
+            <td><strong>KI-Verordnung</strong> (AI Act)</td>
+            <td>Anbieter/Betreiber von Hochrisiko-KI-Systemen</td>
+            <td>Nationale Marktüberwachungsbehörde</td>
+            <td>Meldung schwerwiegender Vorfälle gemäß Art. 73 KI-VO</td>
+            <td>Eine KI-Komponente in einem Produkt mit digitalen Elementen kann sowohl dem CRA als auch der KI-VO unterliegen (Doppelkonformität, kein Meldeersatz)</td>
+          </tr>
+          <tr>
+            <td><strong>Digital Omnibus</strong> (Vorschlag)</td>
+            <td>Betroffen: alle oben genannten Adressaten</td>
+            <td>Vorschlag einer zentralen Meldestelle über Rechtsakte hinweg</td>
+            <td>Noch offen – Trilog-Verfahren läuft</td>
+            <td>Zielt auf Vermeidung von Mehrfachmeldungen; Einzelkriterien der jeweiligen Rechtsakte bleiben laut aktuellem Stand bestehen</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="raci-note">
+        <h3>Praxistipp für die interne Triage</h3>
+        <ul>
+          <li>Ein Vorfall = <strong>ein Ticket</strong> als gemeinsame Faktenbasis, aus dem die jeweiligen CRA-, NIS2- und DORA-Meldungen abgeleitet werden – Kriterien bleiben rechtlich eigenständig.</li>
+          <li><strong>2nd Line</strong> (Security/Compliance) bewertet die Meldeschwellen (aktive Ausnutzung, schwerwiegender Vorfall); <strong>3rd Line</strong> (Audit) prüft nachgelagert Vollständigkeit und Fristwahrung.</li>
+          <li><strong>ITIL-Bezug:</strong> Der im Incident-Management-Prozess dokumentierte Zeitpunkt „Kenntnisnahme“ ist der Startpunkt aller Fristen (24h/72h) – nicht der Zeitpunkt der vollständigen Analyse.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h4>Quellen</h4>
+        <ol>
+          <li><a href="https://www.squirepattonboggs.com/insights/publications/eu-digital-omnibus-a-corrective-and-pragmatic-initiative/" target="_blank" rel="noopener">Squire Patton Boggs – EU Digital Omnibus: A Corrective and Pragmatic Initiative</a></li>
+          <li><a href="https://www.eucybersecurity.org/en/article-14" target="_blank" rel="noopener">EU Cybersecurity Compliance Hub – Article 14</a></li>
+          <li><a href="https://www.dsn-group.de/datenschutz-notizen/cybersecurity-durch-regulierung-der-cyber-resilience-act-im-ueberblick-5753444" target="_blank" rel="noopener">DSN Group – Cybersecurity durch Regulierung: Der Cyber Resilience Act im Überblick</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TAB 6: GLOSSAR ============ -->
+    <section id="tab-glossar" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-glossar" hidden>
+      <p class="panel-intro">Alle im Entscheidungsbaum verlinkten Begriffe in einer durchsuchbaren Übersicht.</p>
+      <input type="search" id="glossarySearch" class="glossary-search" placeholder="Begriff suchen …" aria-label="Glossar durchsuchen" />
+      <div class="glossary-grid" id="glossaryGrid"></div>
+      <p class="glossary-empty" id="glossaryEmpty">Kein Begriff gefunden. Versuche einen anderen Suchbegriff.</p>
+    </section>
+
+  </main>
+
+  <div id="term-tooltip" role="dialog" aria-modal="false" aria-hidden="true">
+    <button type="button" class="tt-close" aria-label="Schließen">✕</button>
+    <span class="tt-title"></span>
+    <span class="tt-body"></span>
+  </div>
+
+  <script>
+    // ---------- Glossary / term data (shared by tooltips + Glossar tab) ----------
+    const TERMS = {
+      pde: { title: "Produkt mit digitalen Elementen (PDE)", text: "Hardware- oder Softwareprodukt, dessen bestimmungsgemäße oder vorhersehbare Verwendung eine direkte oder indirekte logische bzw. physische Verbindung zu einem Gerät oder Netzwerk umfasst (Art. 3 Nr. 1 CRA)." },
+      anwendungsbereich: { title: "CRA-Anwendungsbereich", text: "Der CRA gilt horizontal für alle Produkte mit digitalen Elementen, die auf dem EU-Markt bereitgestellt werden – außer es besteht bereits branchenspezifisches Recht, z. B. für Medizinprodukte, Kfz-Typgenehmigung oder Zivilluftfahrt. Websites ohne Produktfunktion und eigenständige SaaS/Cloud-Lösungen fallen außerhalb der Herstellerverantwortung nicht unter den CRA." },
+      "aktive-ausnutzung": { title: "Aktive Ausnutzung", text: "Eine Schwachstelle wird tatsächlich von Angreifern „in the wild“ ausgenutzt. Die Meldefrist beginnt, sobald der Hersteller davon Kenntnis erlangt – nicht erst nach vollständiger Analyse oder Bestätigung." },
+      schwachstelle: { title: "Schwachstelle (Vulnerability)", text: "Eine Schwäche, Anfälligkeit oder ein Fehler in einem Produkt mit digitalen Elementen, die/der ausgenutzt werden kann, um dessen Vertraulichkeit, Integrität oder Verfügbarkeit zu beeinträchtigen." },
+      ioc: { title: "Exploit-Telemetrie / IOCs", text: "„Indicators of Compromise“ – technische Spuren (z. B. Netzwerksignaturen, Dateihashes, Log-Muster), die auf eine tatsächliche Ausnutzung einer Schwachstelle hinweisen." },
+      cve: { title: "CVE", text: "„Common Vulnerabilities and Exposures“ – ein eindeutiger, öffentlicher Bezeichner für eine bekannte Schwachstelle, der die Kommunikation zwischen Herstellern, Forschenden und Behörden erleichtert." },
+      "exploit-techniken": { title: "Auth-Bypass, Privilege Escalation, RCE", text: "Technische Angriffstypen: Umgehung der Authentifizierung (Auth-Bypass), Erlangung höherer Rechte (Privilege Escalation) und Remote Code Execution (Ausführung von Schadcode aus der Ferne) – klassische Indikatoren für eine aktiv ausgenutzte Schwachstelle." },
+      meldepflicht: { title: "Meldepflicht", text: "Gesetzlich vorgeschriebene, fristgebundene Meldung an ENISA und das zuständige CSIRT gemäß Art. 14 CRA, sobald die jeweilige Meldeschwelle (aktive Ausnutzung oder schwerwiegender Vorfall) erreicht ist." },
+      "enisa-srp": { title: "ENISA Single Reporting Platform", text: "Zentrale EU-Meldeplattform, über die Hersteller ihre Meldungen nach Art. 14 einreichen; die Plattform leitet die Informationen automatisch an das zuständige nationale CSIRT weiter. Muss ab 11. September 2026 betriebsbereit sein." },
+      csirt: { title: "CSIRT", text: "„Computer Security Incident Response Team“ – nationale Stelle für die operative Bearbeitung von Sicherheitsvorfällen und Schwachstellenmeldungen, z. B. das BSI in Deutschland." },
+      fruehwarnung: { title: "24h-Frühwarnung", text: "Erste, bewusst knapp gehaltene Meldung an ENISA innerhalb von 24 Stunden nach Kenntnisnahme (Art. 14 Abs. 2 CRA). Ziel ist Geschwindigkeit, nicht Vollständigkeit." },
+      "meldung-72h": { title: "72h-Meldung", text: "Detaillierte Folgemeldung innerhalb von 72 Stunden mit Produktidentifikation, Schwachstellenbeschreibung, Schweregrad, Auswirkungen sowie ergriffenen oder geplanten Abhilfemaßnahmen (Art. 14 Abs. 2 CRA)." },
+      abschlussbericht: { title: "Abschlussbericht", text: "Vollständiger Bericht spätestens 14 Tage nach verfügbarer Korrektur- oder Abhilfemaßnahme mit CVE-Kennung, CVSS-Score, Ursachenanalyse, umgesetzter Behebung und Bestätigung, dass Nutzer informiert wurden (Art. 14 Abs. 3 CRA)." },
+      "schwerwiegender-vorfall": { title: "Schwerwiegender Vorfall", text: "Ein Vorfall mit erheblicher Auswirkung auf die Sicherheit des Produkts mit digitalen Elementen – unabhängig davon, ob eine konkrete Schwachstelle aktiv ausgenutzt wurde. Löst dieselben 24h/72h/1-Monats-Fristen aus wie eine aktiv ausgenutzte Schwachstelle." },
+      schutzziele: { title: "Verfügbarkeit, Authentizität, Integrität, Vertraulichkeit", text: "Die klassischen Schutzziele der Informationssicherheit (CIA + Authentizität). Anhang I Teil I CRA verlangt, dass Produkte diese Eigenschaften über den gesamten Lebenszyklus hinweg wahren." },
+      "firmware-update": { title: "Firmware, Update-Mechanismus, Signaturen", text: "Manipulationen an der Geräte-Firmware, am Mechanismus zur Verteilung von Updates oder an den kryptografischen Signaturen, mit denen die Authentizität von Updates geprüft wird, gelten als schwerwiegende Sicherheitsvorfälle im Sinne von Art. 14." },
+      schadcode: { title: "Schadcode", text: "Software, die absichtlich entwickelt wurde, um unautorisierte Aktionen auszuführen (z. B. Malware, Ransomware, Backdoors). Einschleusung oder Ausführung von Schadcode im Produkt oder bei Nutzern gilt als schwerwiegender Vorfall." },
+      "build-prozess": { title: "Build-/Update-Prozess", text: "Der Entwicklungs- und Auslieferungsprozess (CI/CD), über den Software-Updates erstellt und verteilt werden. Eine Kompromittierung hier hat Downstream-Risiko, weil sie potenziell alle Nutzer eines Produkts betrifft (Supply-Chain-Angriff)." },
+      dora: { title: "DORA", text: "„Digital Operational Resilience Act“ – EU-Verordnung für die IKT-Betriebsresilienz von Finanzunternehmen, inkl. IKT-Drittparteirisikomanagement und eigenständiger Meldepflichten für IKT-Vorfälle." },
+      nis2: { title: "NIS2", text: "EU-Richtlinie zur Netz- und Informationssicherheit (Richtlinie (EU) 2022/2555) für Betreiber wesentlicher und wichtiger Einrichtungen, mit eigenen Melde- und Risikomanagementpflichten, die sich mit CRA-Pflichten überlagern können." },
+      omnibus: { title: "Digital Omnibus", text: "Am 19. November 2025 vorgelegtes Vereinfachungspaket der EU-Kommission, das u. a. eine zentrale Meldestelle über CRA, NIS2, DORA und weitere Rechtsakte hinweg vorschlägt, um Mehrfachmeldungen zu vermeiden. Stand: laufendes Trilog-Verfahren." },
+      sbom: { title: "SBOM (Software Bill of Materials)", text: "Software-Stückliste in einem gängigen maschinenlesbaren Format (z. B. SPDX, CycloneDX), aus der zumindest die obersten Abhängigkeiten hervorgehen (Anhang I Teil II Nr. 1 CRA). Für Governance-Zwecke empfiehlt sich eine SBOM auf Anwendungsebene statt reiner Komponentenlisten, da sie sich direkt einer Meldepflicht nach Art. 14 zuordnen lässt." }
+    };
+
+    // ---------- Tab switching ----------
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+    const tabPanels = Array.from(document.querySelectorAll('.tabpanel'));
+
+    function activateTab(btn, { focus = false } = {}) {
+      tabButtons.forEach((b) => {
+        const selected = b === btn;
+        b.setAttribute('aria-selected', String(selected));
+        b.tabIndex = selected ? 0 : -1;
+      });
+      tabPanels.forEach((panel) => {
+        const match = panel.id === btn.getAttribute('aria-controls');
+        panel.hidden = !match;
+        panel.classList.toggle('active', match);
+      });
+      if (focus) btn.focus();
+      hideTooltip();
+    }
+
+    tabButtons.forEach((btn, i) => {
+      btn.addEventListener('click', () => activateTab(btn));
+      btn.addEventListener('keydown', (e) => {
+        let idx = null;
+        if (e.key === 'ArrowRight') idx = (i + 1) % tabButtons.length;
+        if (e.key === 'ArrowLeft') idx = (i - 1 + tabButtons.length) % tabButtons.length;
+        if (e.key === 'Home') idx = 0;
+        if (e.key === 'End') idx = tabButtons.length - 1;
+        if (idx !== null) { e.preventDefault(); activateTab(tabButtons[idx], { focus: true }); }
+      });
+    });
+
+    // ---------- Speech-bubble tooltip for keyword terms ----------
+    const tooltip = document.getElementById('term-tooltip');
+    const ttTitle = tooltip.querySelector('.tt-title');
+    const ttBody = tooltip.querySelector('.tt-body');
+    const ttClose = tooltip.querySelector('.tt-close');
+    let activeTermBtn = null;
+
+    function positionTooltip(anchor) {
+      tooltip.style.left = '0px';
+      tooltip.style.top = '0px';
+      tooltip.classList.remove('below');
+      // force layout to measure
+      const ttRect = tooltip.getBoundingClientRect();
+      const rect = anchor.getBoundingClientRect();
+      const scrollX = window.scrollX || window.pageXOffset;
+      const scrollY = window.scrollY || window.pageYOffset;
+      const gap = 14;
+
+      let top = rect.top + scrollY - ttRect.height - gap;
+      let below = false;
+      if (top < scrollY + 8) {
+        top = rect.bottom + scrollY + gap;
+        below = true;
+      }
+
+      let left = rect.left + scrollX + rect.width / 2 - ttRect.width / 2;
+      const minLeft = 8;
+      const maxLeft = document.documentElement.scrollWidth - ttRect.width - 8;
+      left = Math.max(minLeft, Math.min(left, maxLeft));
+
+      const arrowLeft = rect.left + scrollX + rect.width / 2 - left;
+      tooltip.style.setProperty('--arrow-left', Math.max(16, Math.min(arrowLeft, ttRect.width - 16)) + 'px');
+      tooltip.classList.toggle('below', below);
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+    }
+
+    function showTooltip(btn) {
+      const data = TERMS[btn.dataset.term];
+      if (!data) return;
+      if (activeTermBtn) activeTermBtn.setAttribute('aria-expanded', 'false');
+      activeTermBtn = btn;
+      btn.setAttribute('aria-expanded', 'true');
+      ttTitle.textContent = data.title;
+      ttBody.textContent = data.text;
+      tooltip.classList.add('visible');
+      tooltip.setAttribute('aria-hidden', 'false');
+      // show first (opacity via class) then position using measured size
+      requestAnimationFrame(() => positionTooltip(btn));
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('visible');
+      tooltip.setAttribute('aria-hidden', 'true');
+      if (activeTermBtn) { activeTermBtn.setAttribute('aria-expanded', 'false'); activeTermBtn = null; }
+    }
+
+    document.querySelectorAll('.term').forEach((btn) => {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activeTermBtn === btn) { hideTooltip(); return; }
+        showTooltip(btn);
+      });
+    });
+
+    ttClose.addEventListener('click', (e) => { e.stopPropagation(); hideTooltip(); });
+    document.addEventListener('click', (e) => {
+      if (!tooltip.contains(e.target) && !e.target.classList.contains('term')) hideTooltip();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTooltip(); });
+    window.addEventListener('scroll', () => { if (activeTermBtn) positionTooltip(activeTermBtn); }, { passive: true });
+    window.addEventListener('resize', () => { if (activeTermBtn) positionTooltip(activeTermBtn); });
+
+    // ---------- Glossar tab ----------
+    const glossaryGrid = document.getElementById('glossaryGrid');
+    const glossaryEntries = Object.entries(TERMS).sort((a, b) => a[1].title.localeCompare(b[1].title, 'de'));
+    glossaryEntries.forEach(([key, data]) => {
+      const card = document.createElement('div');
+      card.className = 'gloss-card';
+      card.dataset.searchText = (data.title + ' ' + data.text).toLowerCase();
+      card.innerHTML = `<h4>${data.title}</h4><p>${data.text}</p>`;
+      glossaryGrid.appendChild(card);
+    });
+    document.getElementById('glossarySearch').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      let visibleCount = 0;
+      document.querySelectorAll('.gloss-card').forEach((card) => {
+        const matches = q.length === 0 || card.dataset.searchText.includes(q);
+        card.classList.toggle('hidden', !matches);
+        if (matches) visibleCount++;
+      });
+      document.getElementById('glossaryEmpty').classList.toggle('visible', visibleCount === 0);
+    });
+  </script>
+</body>
+</html>
