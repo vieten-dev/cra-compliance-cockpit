@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
+<script>(function(){try{var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme', d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CRA Compliance-Cockpit – Art. 14 Entscheidungsbaum &amp; Übersichten</title>
 <style>
@@ -63,20 +64,40 @@
     --focus: 3px solid var(--ink);
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0E0E0F;
-      --bg-elev: #17171A;
-      --ink: #F2EFE6;
-      --ink-soft: #E4E0D3;
-      --muted: #A8A69C;
-      --muted-2: #6E6C63;
-      --line: #2A2A2E;
-      --line-strong: #3A3A40;
-      --diagram-line: #55534C;
-      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.5);
-      --shadow-md: 0 12px 36px rgba(0,0,0,.55);
-    }
+  html[data-theme="dark"] {
+    --bg: #0E0E0F;
+    --bg-elev: #17171A;
+    --ink: #F2EFE6;
+    --ink-soft: #E4E0D3;
+    --muted: #A8A69C;
+    --muted-2: #6E6C63;
+    --line: #2A2A2E;
+    --line-strong: #3A3A40;
+    --diagram-line: #55534C;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.5);
+    --shadow-md: 0 12px 36px rgba(0,0,0,.55);
+  }
+  html { background: var(--bg); transition: background 160ms ease; }
+  body { transition: background 160ms ease, color 160ms ease; }
+
+  /* ---------- Header + theme toggle ---------- */
+  .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+  .header-text { flex: 1 1 auto; min-width: 0; }
+  .theme-toggle {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-strong);
+    background: var(--bg-elev); color: var(--ink); display: grid; place-items: center; cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease, transform 140ms ease; margin-top: 4px;
+  }
+  .theme-toggle:hover { border-color: var(--ink); }
+  .theme-toggle:active { transform: scale(0.94); }
+  .theme-toggle:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .theme-toggle svg { width: 17px; height: 17px; display: block; }
+  .theme-toggle .icon-moon { display: none; }
+  html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+  html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+  @media (max-width: 560px) {
+    .header-row { flex-direction: row; }
+    .theme-toggle { width: 34px; height: 34px; }
   }
 
   * { box-sizing: border-box; }
@@ -257,9 +278,22 @@
 </head>
 <body>
   <main class="page">
-    <h1>CRA Compliance-Cockpit</h1>
-    <div class="subtitle">Entscheidungsbaum zu Art. 14 mit klickbaren Begriffserklärungen, plus ergänzende Übersichten zu Zeitstrahl, Produktklassen, Herstellerpflichten und Parallelpflichten (NIS2 / DORA / KI-VO / Digital Omnibus).</div>
-    <div class="stand-note">Rechtsstand: Verordnung (EU) 2024/2847 · Redaktionsstand Juli 2026 · ersetzt keine Rechtsberatung.</div>
+    <div class="header-row">
+      <div class="header-text">
+        <h1>CRA Compliance-Cockpit</h1>
+        <div class="subtitle">Entscheidungsbaum zu Art. 14 mit klickbaren Begriffserklärungen, plus ergänzende Übersichten zu Zeitstrahl, Produktklassen, Herstellerpflichten und Parallelpflichten (NIS2 / DORA / KI-VO / Digital Omnibus).</div>
+        <div class="stand-note">Rechtsstand: Verordnung (EU) 2024/2847 · Redaktionsstand Juli 2026 · ersetzt keine Rechtsberatung.</div>
+      </div>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z" />
+        </svg>
+      </button>
+    </div>
 
     <nav class="tabbar" role="tablist" aria-label="CRA-Übersichten">
       <button class="tab-btn" role="tab" id="tab-btn-baum" aria-controls="tab-baum" aria-selected="true">Entscheidungsbaum Art. 14</button>
@@ -673,6 +707,16 @@
       omnibus: { title: "Digital Omnibus", text: "Am 19. November 2025 vorgelegtes Vereinfachungspaket der EU-Kommission, das u. a. eine zentrale Meldestelle über CRA, NIS2, DORA und weitere Rechtsakte hinweg vorschlägt, um Mehrfachmeldungen zu vermeiden. Stand: laufendes Trilog-Verfahren." },
       sbom: { title: "SBOM (Software Bill of Materials)", text: "Software-Stückliste in einem gängigen maschinenlesbaren Format (z. B. SPDX, CycloneDX), aus der zumindest die obersten Abhängigkeiten hervorgehen (Anhang I Teil II Nr. 1 CRA). Für Governance-Zwecke empfiehlt sich eine SBOM auf Anwendungsebene statt reiner Komponentenlisten, da sie sich direkt einer Meldepflicht nach Art. 14 zuordnen lässt." }
     };
+
+    // ---------- Theme toggle (in-memory only, no storage) ----------
+    const themeToggleBtn = document.getElementById('themeToggle');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+      });
+    }
 
     // ---------- Tab switching ----------
     const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
