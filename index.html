@@ -326,6 +326,21 @@
   .hint-text { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
   .subsection-title { font-family: var(--font-serif); font-weight: 500; font-size: 19px; margin: 0 0 14px; color: var(--ink); }
 
+  /* ---------- RACI ---------- */
+  .raci-chip { display: inline-block; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); letter-spacing: 0.02em; border: 1px solid transparent; }
+  .raci-chip.a { background: var(--orange-bg); color: var(--orange-ink); border-color: var(--orange-border); }
+  .raci-chip.r { background: var(--teal-bg); color: var(--teal-ink); border-color: var(--teal-border); }
+  .raci-chip.c { background: var(--gray-bg); color: var(--ink-soft); border-color: var(--gray-border); }
+  .raci-chip.i { background: transparent; color: var(--muted); border-color: var(--line-strong); font-weight: 500; }
+  table.data-table td.raci-cell { text-align: center; white-space: nowrap; }
+  table.data-table tr.raci-group-row td { background: var(--ink); color: var(--bg); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; padding: 9px 13px; }
+  html[data-theme="dark"] table.data-table tr.raci-group-row td { background: var(--line-strong); color: var(--ink); }
+  .raci-legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; color: var(--ink-soft); margin-top: 12px; }
+  .raci-legend span.raci-chip { margin-right: 4px; }
+
+  table.data-table td a { color: var(--ink-soft); text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 2px; }
+  table.data-table td a:hover { color: var(--ink); }
+
   @media (max-width: 1400px) { .canvas-scroll { overflow-x: auto; } }
   @media (max-width: 760px) {
     .page { padding: 24px 16px 34px; }
@@ -339,7 +354,7 @@
     <div class="header-row">
       <div class="header-text">
         <h1>CRA Compliance-Cockpit</h1>
-        <div class="subtitle">Entscheidungsbaum zu Art. 14 mit klickbaren Begriffserklärungen, plus ergänzende Übersichten zu Zeitstrahl, Produktklassen, Herstellerpflichten, Parallelpflichten (NIS2 / DORA / KI-VO / Digital Omnibus), CE-Kennzeichnung und Meldungsgenerator.</div>
+        <div class="subtitle">Entscheidungsbaum zu Art. 14 mit klickbaren Begriffserklärungen, plus ergänzende Übersichten zu Zeitstrahl, Produktklassen, Herstellerpflichten, Parallelpflichten (NIS2 / DORA / KI-VO / Maschinenverordnung / Digital Omnibus), CE-Kennzeichnung, Meldungsgenerator, Meldeportalen je EU-Mitgliedstaat und RACI-Verantwortlichkeiten für SBOM/DoC/CE.</div>
         <div class="stand-note">Rechtsstand: Verordnung (EU) 2024/2847 · Redaktionsstand Juli 2026 · ersetzt keine Rechtsberatung.</div>
       </div>
       <button type="button" id="themeToggle" class="theme-toggle" aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">
@@ -361,6 +376,8 @@
       <button class="tab-btn" role="tab" id="tab-btn-omnibus" aria-controls="tab-omnibus" aria-selected="false" tabindex="-1">Omnibus &amp; Parallelpflichten</button>
       <button class="tab-btn" role="tab" id="tab-btn-ce" aria-controls="tab-ce" aria-selected="false" tabindex="-1">CE-Kennzeichnung</button>
       <button class="tab-btn" role="tab" id="tab-btn-melde" aria-controls="tab-melde" aria-selected="false" tabindex="-1">Meldegenerator</button>
+      <button class="tab-btn" role="tab" id="tab-btn-portale" aria-controls="tab-portale" aria-selected="false" tabindex="-1">Meldeportale EU</button>
+      <button class="tab-btn" role="tab" id="tab-btn-raci" aria-controls="tab-raci" aria-selected="false" tabindex="-1">RACI-Generator</button>
       <button class="tab-btn" role="tab" id="tab-btn-glossar" aria-controls="tab-glossar" aria-selected="false" tabindex="-1">Glossar</button>
     </nav>
 
@@ -696,6 +713,13 @@
             <td>Eine KI-Komponente in einem Produkt mit digitalen Elementen kann sowohl dem CRA als auch der KI-VO unterliegen (Doppelkonformität, kein Meldeersatz)</td>
           </tr>
           <tr>
+            <td><strong>Maschinenverordnung</strong> (EU) 2023/1230</td>
+            <td>Hersteller von Maschinen und unvollständigen Maschinen (löst die Maschinenrichtlinie 2006/42/EG ab)</td>
+            <td>Marktüberwachungsbehörde (klassische Produktsicherheitsaufsicht, kein 24h/72h-Meldekanal)</td>
+            <td>Kein eigenes Melde-Fristenschema; Rückrufe/Korrekturmaßnahmen nach VO (EU) 2019/1020, anwendbar ab 20.01.2027</td>
+            <td>Ergänzt statt ersetzt den CRA: Bei Maschinen mit digitalen Elementen und Netzwerkanbindung gelten <strong>parallel</strong> die CRA-Sicherheitsanforderungen und die Cybersicherheits-Vorgaben aus Anhang III Ziff. 1.1.9 (Schutz vor Manipulation der Steuerung) und 1.2.1 (Sicherheit/Zuverlässigkeit der Steuerung inkl. vorsätzlicher Manipulation) der Maschinenverordnung – CRA-Nachweise (Risikobewertung Art. 13 Abs. 2, technische Dokumentation Anhang VII, SBOM) können in die Maschinenakte einfließen, die Konformitätsbewertungen bleiben aber rechtlich getrennt (Erwägungsgrund 53 CRA)</td>
+          </tr>
+          <tr>
             <td><strong>Digital Omnibus</strong> (Vorschlag)</td>
             <td>Betroffen: alle oben genannten Adressaten</td>
             <td>Vorschlag einer zentralen Meldestelle über Rechtsakte hinweg</td>
@@ -721,6 +745,8 @@
           <li><a href="https://www.squirepattonboggs.com/insights/publications/eu-digital-omnibus-a-corrective-and-pragmatic-initiative/" target="_blank" rel="noopener">Squire Patton Boggs – EU Digital Omnibus: A Corrective and Pragmatic Initiative</a></li>
           <li><a href="https://www.eucybersecurity.org/en/article-14" target="_blank" rel="noopener">EU Cybersecurity Compliance Hub – Article 14</a></li>
           <li><a href="https://www.dsn-group.de/datenschutz-notizen/cybersecurity-durch-regulierung-der-cyber-resilience-act-im-ueberblick-5753444" target="_blank" rel="noopener">DSN Group – Cybersecurity durch Regulierung: Der Cyber Resilience Act im Überblick</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj" target="_blank" rel="noopener">EUR-Lex – Verordnung (EU) 2023/1230 (Maschinenverordnung)</a></li>
+          <li><a href="https://craevidence.com/cra-compliance/machinery-regulation" target="_blank" rel="noopener">CRA Evidence – CRA and EU Machinery Regulation 2023/1230: Overlap</a></li>
         </ol>
       </div>
     </section>
@@ -902,6 +928,147 @@
         <h4>Quellen</h4>
         <ol>
           <li><a href="https://www.eucybersecurity.org/en/article-14" target="_blank" rel="noopener">EU Cybersecurity Compliance Hub – Article 14 Vulnerability Reporting &amp; Notification Obligations</a></li>
+          <li><a href="https://www.cyberresilienceact.eu/de/regulation.html" target="_blank" rel="noopener">cyberresilienceact.eu – Die Cyberresilienz-Verordnung</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TAB: MELDEPORTALE JE MITGLIEDSTAAT ============ -->
+    <section id="tab-portale" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-portale" hidden>
+      <p class="panel-intro">Ab dem <strong>11.09.2026</strong> erfolgt die CRA-Meldung zentral über die <strong>ENISA Single Reporting Platform (SRP)</strong> nach Art. 16 CRA. Die Plattform leitet jede Meldung automatisch an das <strong>CSIRT am Ort der Hauptniederlassung des Herstellers</strong> (Art. 14 Abs. 7) sowie gleichzeitig an ENISA weiter; das empfangende CSIRT verteilt sie ohne Verzögerung an die CSIRTs der übrigen Mitgliedstaaten, in denen das Produkt bereitgestellt wird. Die folgende Tabelle listet die aktuell von ENISA benannten nationalen CSIRTs/Kontaktstellen je Mitgliedstaat – als Orientierung, bis die SRP produktiv ist. <strong>Ersetzt keine Rechtsberatung</strong>; Kontaktdaten können sich ändern – vor einer Meldung stets die verlinkte Quelle prüfen.</p>
+
+      <div class="deadline-card" style="max-width:640px; margin-bottom:22px;">
+        <div class="dl-label">Status Single Reporting Platform (SRP)</div>
+        <div class="dl-date" style="font-size:14.5px;">Noch nicht produktiv (Stand Redaktionsschluss) – geplanter Go-Live 11.09.2026, Testphase vorab</div>
+        <div class="dl-remaining">Bis zum Go-Live: Meldung direkt an das zuständige nationale CSIRT gemäß Tabelle unten</div>
+      </div>
+
+      <input type="search" id="portaleSearch" class="glossary-search" placeholder="Mitgliedstaat oder CSIRT suchen …" aria-label="Meldeportale durchsuchen" />
+
+      <div class="table-scroll">
+      <table class="data-table" id="portaleTable">
+        <thead>
+          <tr>
+            <th>Mitgliedstaat</th>
+            <th>Nationales CSIRT (Meldestelle)</th>
+            <th>Zuständige Behörde / SPOC</th>
+            <th>Kontakt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>🇦🇹 Österreich</td><td>CERT.at</td><td>Bundeskanzleramt (BKA) / BMI</td><td><a href="https://www.cert.at" target="_blank" rel="noopener">cert.at</a> · team@cert.at</td></tr>
+          <tr><td>🇧🇪 Belgien</td><td>CCB – Belgian Federal Cyber Emergency Team</td><td>Centre for Cybersecurity Belgium (CCB)</td><td><a href="https://ccb.belgium.be" target="_blank" rel="noopener">ccb.belgium.be</a> · incident@ccb.belgium.be</td></tr>
+          <tr><td>🇧🇬 Bulgarien</td><td>CERT Bulgaria</td><td>Ministry of e-Government / SEGA</td><td><a href="https://govcert.bg" target="_blank" rel="noopener">govcert.bg</a> · cert@govcert.bg</td></tr>
+          <tr><td>🇭🇷 Kroatien</td><td>CERT.hr</td><td>SOA / ZSIS / Office of the National Security Council</td><td><a href="https://www.cert.hr" target="_blank" rel="noopener">cert.hr</a> · ncert@cert.hr</td></tr>
+          <tr><td>🇨🇾 Zypern</td><td>CSIRT-CY</td><td>Digital Security Authority (DSA)</td><td><a href="https://csirt.cy" target="_blank" rel="noopener">csirt.cy</a> · info@csirt.cy</td></tr>
+          <tr><td>🇨🇿 Tschechien</td><td>CSIRT.CZ</td><td>NÚKIB (National Cyber and Information Security Agency)</td><td><a href="https://www.csirt.cz" target="_blank" rel="noopener">csirt.cz</a> · abuse@csirt.cz</td></tr>
+          <tr><td>🇩🇰 Dänemark</td><td>CFCS – Centre For Cyber Security</td><td>Danish Resilience Agency (DRA / SAMSIK)</td><td><a href="https://www.cfcs.dk" target="_blank" rel="noopener">cfcs.dk</a> · cert@cert.cfcs.dk</td></tr>
+          <tr><td>🇪🇪 Estland</td><td>CERT-EE</td><td>Estonian Information System Authority (RIA)</td><td><a href="https://www.cert.ee" target="_blank" rel="noopener">cert.ee</a> · cert@cert.ee</td></tr>
+          <tr><td>🇫🇮 Finnland</td><td>NCSC-FI</td><td>National Cyber Security Centre Finland</td><td><a href="https://www.kyberturvallisuuskeskus.fi" target="_blank" rel="noopener">kyberturvallisuuskeskus.fi</a> · cert@ncsc.fi</td></tr>
+          <tr><td>🇫🇷 Frankreich</td><td>CERT-FR</td><td>ANSSI (Agence nationale de la sécurité des systèmes d'information)</td><td><a href="https://www.cert.ssi.gouv.fr" target="_blank" rel="noopener">cert.ssi.gouv.fr</a> · cert-fr.cossi@ssi.gouv.fr</td></tr>
+          <tr><td>🇩🇪 Deutschland</td><td>CERT-Bund</td><td>BSI (Bundesamt für Sicherheit in der Informationstechnik)</td><td><a href="https://www.bsi.bund.de" target="_blank" rel="noopener">bsi.bund.de</a> · certbund@bsi.bund.de</td></tr>
+          <tr><td>🇬🇷 Griechenland</td><td>EL-CSIRT</td><td>National Cybersecurity Authority (NCSA) Greece</td><td><a href="https://cyber.gov.gr" target="_blank" rel="noopener">cyber.gov.gr</a> · csirt@cyber.gov.gr</td></tr>
+          <tr><td>🇭🇺 Ungarn</td><td>National Cyber Security Center (govcert.hu)</td><td>National Cyber-Security Center (NCSC)</td><td><a href="https://nki.gov.hu" target="_blank" rel="noopener">nki.gov.hu</a> · cert@govcert.hu</td></tr>
+          <tr><td>🇮🇪 Irland</td><td>NCSC-IE / CSIRT-IE</td><td>National Cyber Security Centre (NCSC)</td><td><a href="https://www.ncsc.gov.ie/CSIRT/" target="_blank" rel="noopener">ncsc.gov.ie/CSIRT</a> · certreport@dccae.gov.ie</td></tr>
+          <tr><td>🇮🇹 Italien</td><td>CSIRT Italia</td><td>ACN (Agenzia per la Cybersicurezza Nazionale)</td><td><a href="https://csirt.gov.it" target="_blank" rel="noopener">csirt.gov.it</a> · team@csirt.gov.it</td></tr>
+          <tr><td>🇱🇻 Lettland</td><td>CERT.LV</td><td>National Cybersecurity Centre (NCC) / Ministry of Defence</td><td><a href="https://www.cert.lv" target="_blank" rel="noopener">cert.lv</a> · cert@cert.lv</td></tr>
+          <tr><td>🇱🇹 Litauen</td><td>CERT-LT (NKSC)</td><td>National Cyber Security Centre (NKSC)</td><td><a href="https://www.nksc.lt/en/" target="_blank" rel="noopener">nksc.lt</a> · cert@cert.lt</td></tr>
+          <tr><td>🇱🇺 Luxemburg</td><td>GOVCERT.LU <span class="hint-text" style="margin:0;">(privater Sektor: CIRCL)</span></td><td>HCPN / ILR</td><td><a href="https://www.govcert.lu" target="_blank" rel="noopener">govcert.lu</a> · info@govcert.etat.lu</td></tr>
+          <tr><td>🇲🇹 Malta</td><td>CSIRTMalta</td><td>NIS Directorate / CIP Department</td><td><a href="https://maltacip.gov.mt" target="_blank" rel="noopener">maltacip.gov.mt</a> · csirtmalta@gov.mt</td></tr>
+          <tr><td>🇳🇱 Niederlande</td><td>NCSC-NL</td><td>Nationaal Cyber Security Centrum (NCSC)</td><td><a href="https://www.ncsc.nl" target="_blank" rel="noopener">ncsc.nl</a> · cert@ncsc.nl</td></tr>
+          <tr><td>🇵🇱 Polen</td><td>CERT Polska (NASK) <span class="hint-text" style="margin:0;">(öffentl. Sektor: CSIRT GOV)</span></td><td>Ministry of Digital Affairs</td><td><a href="https://www.cert.pl" target="_blank" rel="noopener">cert.pl</a> · cert@cert.pl</td></tr>
+          <tr><td>🇵🇹 Portugal</td><td>CERT.PT</td><td>CNCS (National Cybersecurity Centre)</td><td><a href="https://www.cncs.gov.pt" target="_blank" rel="noopener">cncs.gov.pt</a> · cert@cert.pt</td></tr>
+          <tr><td>🇷🇴 Rumänien</td><td>DNSC (ehem. CERT-RO)</td><td>Directoratul Național de Securitate Cibernetică (DNSC)</td><td><a href="https://www.dnsc.ro" target="_blank" rel="noopener">dnsc.ro</a> · office@dnsc.ro</td></tr>
+          <tr><td>🇸🇰 Slowakei</td><td>SK-CERT <span class="hint-text" style="margin:0;">(öffentl. Sektor: CSIRT.SK)</span></td><td>NCKB / Národný bezpečnostný úraad (NBÚ)</td><td><a href="https://www.sk-cert.sk" target="_blank" rel="noopener">sk-cert.sk</a></td></tr>
+          <tr><td>🇸🇮 Slowenien</td><td>SI-CERT</td><td>Government Information Security Office (GISO)</td><td><a href="https://www.cert.si" target="_blank" rel="noopener">cert.si</a> · cert@cert.si</td></tr>
+          <tr><td>🇪🇸 Spanien</td><td>INCIBE-CERT <span class="hint-text" style="margin:0;">(öffentl. Verwaltung: CCN-CERT)</span></td><td>National Cybersecurity Council</td><td><a href="https://www.incibe-cert.es" target="_blank" rel="noopener">incibe-cert.es</a> · incidencias@incibe-cert.es</td></tr>
+          <tr><td>🇸🇪 Schweden</td><td>CERT-SE</td><td>MSB (Swedish Civil Contingencies Agency)</td><td><a href="https://www.cert.se" target="_blank" rel="noopener">cert.se</a> · cert@cert.se</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="hint-text" id="portaleEmptyState" style="display:none;">Keine Treffer für diese Suche.</p>
+
+      <div class="sources">
+        <h4>Quellen</h4>
+        <ol>
+          <li><a href="https://www.enisa.europa.eu/topics/national-cyber-security-strategies/ncss-map/national-cyber-security-strategies-interactive-map/national-cybersecurity-organisations" target="_blank" rel="noopener">ENISA – National Cybersecurity Organisations (SPOC &amp; CSIRT je Mitgliedstaat)</a></li>
+          <li><a href="https://www.enisa.europa.eu/topics/product-security-and-certification/single-reporting-platform-srp" target="_blank" rel="noopener">ENISA – Single Reporting Platform (SRP)</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener">Europäische Kommission – Cyber Resilience Act: Reporting obligations</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/en/policies/nis2-directive-slovenia" target="_blank" rel="noopener">Europäische Kommission – NIS2 Directive implementation in Slovenia (SI-CERT)</a></li>
+          <li><a href="https://www.dnsc.ro/contact" target="_blank" rel="noopener">DNSC Rumänien – Kontaktseite</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TAB: RACI-GENERATOR ============ -->
+    <section id="tab-raci" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-raci" hidden>
+      <p class="panel-intro">Ordnet Verantwortlichkeiten für die laufende Pflege von <strong>SBOM</strong>, <strong>Konformitätserklärung (DoC)</strong> und <strong>CE-Kennzeichnung</strong> über den gesamten Produktlebenszyklus zu (RACI: <strong>R</strong>esponsible / <strong>A</strong>ccountable / <strong>C</strong>onsulted / <strong>I</strong>nformed). Basierend auf CRA Art. 13 (Herstellerpflichten &amp; Risikobewertung), Art. 22 f. und Anhang VII (technische Dokumentation, Konformitätserklärung) sowie Art. 28 und Art. 31 (CE-Kennzeichnung, Aufbewahrungspflichten). <strong>Ersetzt keine individuelle Organisationsanalyse und keine Rechtsberatung</strong> – Rollenzuschnitt hängt von Unternehmensgröße und Struktur ab.</p>
+
+      <div class="table-scroll">
+      <table class="data-table" id="raciTable">
+        <thead>
+          <tr>
+            <th>Phase / Aufgabe</th>
+            <th id="raciColPo">Produktverantwortlicher</th>
+            <th id="raciColDev">Entwicklung</th>
+            <th id="raciColSec">Security / PSIRT</th>
+            <th id="raciColQm">QM &amp; Compliance</th>
+            <th id="raciColProc">Einkauf / Supply Chain</th>
+            <th id="raciColMgmt">Geschäftsführung</th>
+          </tr>
+        </thead>
+        <tbody id="raciTableBody"></tbody>
+      </table>
+      </div>
+      <div class="raci-legend">
+        <span><span class="raci-chip a">A</span> Accountable – verantwortet Ergebnis &amp; Entscheidung</span>
+        <span><span class="raci-chip r">R</span> Responsible – führt aus</span>
+        <span><span class="raci-chip c">C</span> Consulted – wird vorab konsultiert</span>
+        <span><span class="raci-chip i">I</span> Informed – wird informiert</span>
+      </div>
+
+      <div style="margin-top:36px; padding-top:26px; border-top:1px dashed var(--line-strong);">
+        <h3 class="subsection-title">RACI-Zuordnung personalisieren</h3>
+        <p class="hint-text" style="margin-top:0;">Ersetze die Standardrollen durch Team- oder Personennamen aus deiner Organisation und erzeuge eine exportierbare Tabelle für die interne Dokumentation.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="raciNamePo">Produktverantwortlicher</label>
+            <input type="text" id="raciNamePo" placeholder="z. B. Product Owner IoT-Gateway">
+          </div>
+          <div class="field">
+            <label for="raciNameDev">Entwicklung</label>
+            <input type="text" id="raciNameDev" placeholder="z. B. Engineering-Team">
+          </div>
+          <div class="field">
+            <label for="raciNameSec">Security / PSIRT</label>
+            <input type="text" id="raciNameSec" placeholder="z. B. Product Security Team">
+          </div>
+          <div class="field">
+            <label for="raciNameQm">QM &amp; Compliance</label>
+            <input type="text" id="raciNameQm" placeholder="z. B. Regulatory Affairs">
+          </div>
+          <div class="field">
+            <label for="raciNameProc">Einkauf / Supply Chain</label>
+            <input type="text" id="raciNameProc" placeholder="z. B. Procurement">
+          </div>
+          <div class="field">
+            <label for="raciNameMgmt">Geschäftsführung</label>
+            <input type="text" id="raciNameMgmt" placeholder="z. B. CTO / Geschäftsführung">
+          </div>
+        </div>
+        <button type="button" class="btn" id="raciGenerateBtn">RACI-Zuordnung generieren</button>
+
+        <div class="output-box" id="raciOutputWrap" style="display:none;">
+          <button type="button" class="btn secondary copy-btn" id="raciCopyBtn">Kopieren</button>
+          <pre id="raciOutput"></pre>
+        </div>
+        <p class="hint-text">Die generierte Tabelle ist eine Vorlage zur internen Abstimmung und ersetzt keine formelle Rollen- und Verantwortlichkeitsanalyse.</p>
+      </div>
+
+      <div class="sources">
+        <h4>Quellen</h4>
+        <ol>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">EUR-Lex – Verordnung (EU) 2024/2847 (Cyber Resilience Act), Art. 13, 22–23, 28, 31, Anhang VII</a></li>
           <li><a href="https://www.cyberresilienceact.eu/de/regulation.html" target="_blank" rel="noopener">cyberresilienceact.eu – Die Cyberresilienz-Verordnung</a></li>
         </ol>
       </div>
@@ -1249,6 +1416,138 @@
         const orig = 'Kopieren';
         genCopyBtn.textContent = ok ? 'Kopiert ✓' : 'Kopieren fehlgeschlagen';
         setTimeout(() => { genCopyBtn.textContent = orig; }, 1600);
+      });
+    }
+
+    // ---------- Meldeportale EU tab (Suche) ----------
+    const portaleSearch = document.getElementById('portaleSearch');
+    if (portaleSearch) {
+      const portaleRows = Array.from(document.querySelectorAll('#portaleTable tbody tr'));
+      portaleSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        let visibleCount = 0;
+        portaleRows.forEach((row) => {
+          const matches = q.length === 0 || row.textContent.toLowerCase().includes(q);
+          row.style.display = matches ? '' : 'none';
+          if (matches) visibleCount++;
+        });
+        const empty = document.getElementById('portaleEmptyState');
+        if (empty) empty.style.display = visibleCount === 0 ? 'block' : 'none';
+      });
+    }
+
+    // ---------- RACI-Generator tab ----------
+    const RACI_ROLE_KEYS = ['po', 'dev', 'sec', 'qm', 'proc', 'mgmt'];
+    const RACI_ROLE_DEFAULTS = {
+      po: 'Produktverantwortlicher',
+      dev: 'Entwicklung',
+      sec: 'Security / PSIRT',
+      qm: 'QM & Compliance',
+      proc: 'Einkauf / Supply Chain',
+      mgmt: 'Geschäftsführung'
+    };
+    const RACI_TASKS = [
+      { group: 'Konzeption & Design', task: 'Produktkonzept & Risikoklassifizierung (Anhang III CRA)', po: 'A', dev: 'R', sec: 'C', qm: 'C', proc: '', mgmt: 'I' },
+      { group: 'Konzeption & Design', task: 'Lieferanten- & Komponentenauswahl (SBOM-Grundlage)', po: 'C', dev: 'R', sec: 'C', qm: 'C', proc: 'A', mgmt: '' },
+      { group: 'Entwicklung', task: 'Initiale SBOM-Erstellung (CycloneDX/SPDX)', po: 'I', dev: 'R', sec: 'A', qm: 'C', proc: 'C', mgmt: '' },
+      { group: 'Entwicklung', task: 'Schwachstellen-Scanning der Abhängigkeiten einrichten', po: 'I', dev: 'R', sec: 'A', qm: 'I', proc: '', mgmt: '' },
+      { group: 'Entwicklung', task: 'Secure-SDLC-Prozesse & Härtungsmaßnahmen umsetzen', po: 'C', dev: 'R', sec: 'A', qm: 'C', proc: '', mgmt: '' },
+      { group: 'Konformitätsbewertung & CE', task: 'Technische Dokumentation zusammenstellen (Anhang VII)', po: 'A', dev: 'R', sec: 'C', qm: 'R', proc: 'I', mgmt: 'I' },
+      { group: 'Konformitätsbewertung & CE', task: 'Konformitätsbewertungsverfahren durchführen', po: 'I', dev: 'C', sec: 'C', qm: 'A', proc: '', mgmt: 'I' },
+      { group: 'Konformitätsbewertung & CE', task: 'Konformitätserklärung (DoC) erstellen', po: 'I', dev: 'C', sec: '', qm: 'R', proc: '', mgmt: 'A' },
+      { group: 'Konformitätsbewertung & CE', task: 'DoC unterzeichnen & CE-Kennzeichnung anbringen', po: 'I', dev: '', sec: '', qm: 'R', proc: '', mgmt: 'A' },
+      { group: 'Markteinführung', task: 'CE-Kennzeichnung & Kennzeichnung auf Produkt/Verpackung prüfen', po: 'A', dev: '', sec: '', qm: 'R', proc: 'C', mgmt: '' },
+      { group: 'Betrieb & Support (laufend)', task: 'SBOM bei jedem Release/Patch aktuell halten', po: 'I', dev: 'R', sec: 'A', qm: 'I', proc: '', mgmt: '' },
+      { group: 'Betrieb & Support (laufend)', task: 'Schwachstellen-Monitoring & CVE-Screening', po: 'I', dev: 'C', sec: 'A', qm: 'I', proc: '', mgmt: '' },
+      { group: 'Betrieb & Support (laufend)', task: 'Sicherheitsupdates bereitstellen', po: 'A', dev: 'R', sec: 'R', qm: 'I', proc: '', mgmt: '' },
+      { group: 'Betrieb & Support (laufend)', task: 'Meldepflichten Art. 14 (aktive Ausnutzung/Vorfall)', po: 'I', dev: 'C', sec: 'A', qm: 'C', proc: '', mgmt: 'I' },
+      { group: 'Betrieb & Support (laufend)', task: 'Support-Zeitraum kommunizieren (Anhang II Nr. 3)', po: 'A', dev: 'I', sec: 'I', qm: 'C', proc: '', mgmt: 'I' },
+      { group: 'Änderung & wesentliche Überarbeitung', task: 'Neubewertung der Konformität bei wesentlicher Änderung', po: 'A', dev: 'R', sec: 'C', qm: 'R', proc: 'I', mgmt: 'I' },
+      { group: 'Änderung & wesentliche Überarbeitung', task: 'SBOM- & DoC-Versionierung nach Änderung', po: 'I', dev: 'R', sec: 'C', qm: 'A', proc: '', mgmt: '' },
+      { group: 'Außerbetriebnahme / EOL', task: 'End-of-Support ankündigen', po: 'A', dev: 'I', sec: 'I', qm: 'C', proc: '', mgmt: 'I' },
+      { group: 'Außerbetriebnahme / EOL', task: 'Technische Dokumentation archivieren (10 Jahre, Art. 31)', po: 'I', dev: '', sec: '', qm: 'A', proc: '', mgmt: 'I' }
+    ];
+
+    function raciChip(code) {
+      if (!code) return '';
+      const labels = { A: 'A', R: 'R', C: 'C', I: 'I' };
+      const cls = code.toLowerCase();
+      return `<span class="raci-chip ${cls}">${labels[code]}</span>`;
+    }
+
+    const raciTableBody = document.getElementById('raciTableBody');
+    if (raciTableBody) {
+      let lastGroup = null;
+      RACI_TASKS.forEach((row) => {
+        if (row.group !== lastGroup) {
+          const groupRow = document.createElement('tr');
+          groupRow.className = 'raci-group-row';
+          groupRow.innerHTML = `<td colspan="7">${row.group}</td>`;
+          raciTableBody.appendChild(groupRow);
+          lastGroup = row.group;
+        }
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${row.task}</td>` + RACI_ROLE_KEYS.map((k) => `<td class="raci-cell">${raciChip(row[k])}</td>`).join('');
+        raciTableBody.appendChild(tr);
+      });
+    }
+
+    function raciRoleName(inputId, fallback) {
+      const el = document.getElementById(inputId);
+      const v = el ? el.value.trim() : '';
+      return v.length ? v : fallback;
+    }
+
+    const raciGenerateBtn = document.getElementById('raciGenerateBtn');
+    if (raciGenerateBtn) {
+      raciGenerateBtn.addEventListener('click', () => {
+        const names = {
+          po: raciRoleName('raciNamePo', RACI_ROLE_DEFAULTS.po),
+          dev: raciRoleName('raciNameDev', RACI_ROLE_DEFAULTS.dev),
+          sec: raciRoleName('raciNameSec', RACI_ROLE_DEFAULTS.sec),
+          qm: raciRoleName('raciNameQm', RACI_ROLE_DEFAULTS.qm),
+          proc: raciRoleName('raciNameProc', RACI_ROLE_DEFAULTS.proc),
+          mgmt: raciRoleName('raciNameMgmt', RACI_ROLE_DEFAULTS.mgmt)
+        };
+        const header = ['Phase', 'Aufgabe', names.po, names.dev, names.sec, names.qm, names.proc, names.mgmt];
+        const lines = [];
+        lines.push(`RACI-ZUORDNUNG: SBOM, DoC & CE-KENNZEICHNUNG ÜBER DEN PRODUKTLEBENSZYKLUS`);
+        lines.push(`Erstellt am: ${deDateFmt.format(new Date())}`);
+        lines.push('');
+        lines.push(header.join(' | '));
+        lines.push(header.map(() => '---').join(' | '));
+        let lastGroup = null;
+        RACI_TASKS.forEach((row) => {
+          const line = [
+            row.group !== lastGroup ? row.group : '',
+            row.task,
+            row.po || '-',
+            row.dev || '-',
+            row.sec || '-',
+            row.qm || '-',
+            row.proc || '-',
+            row.mgmt || '-'
+          ];
+          lastGroup = row.group;
+          lines.push(line.join(' | '));
+        });
+        lines.push('');
+        lines.push('Legende: A = Accountable, R = Responsible, C = Consulted, I = Informed, - = nicht beteiligt');
+        lines.push('Vorlage zur internen Abstimmung – ersetzt keine individuelle Organisationsanalyse und keine Rechtsberatung.');
+
+        document.getElementById('raciOutput').textContent = lines.join('\n');
+        document.getElementById('raciOutputWrap').style.display = 'block';
+      });
+    }
+
+    const raciCopyBtn = document.getElementById('raciCopyBtn');
+    if (raciCopyBtn) {
+      raciCopyBtn.addEventListener('click', async () => {
+        const text = document.getElementById('raciOutput').textContent;
+        const ok = await copyText(text);
+        const original = 'Kopieren';
+        raciCopyBtn.textContent = ok ? 'Kopiert ✓' : 'Fehler beim Kopieren';
+        setTimeout(() => { raciCopyBtn.textContent = original; }, 1800);
       });
     }
 

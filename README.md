@@ -18,9 +18,11 @@ Jeder Push auf `main` aktualisiert diese Seite automatisch — kein separater De
 - **Zeitstrahl** — Fristen und Meilensteine der CRA-Umsetzung
 - **Produktklassen** — Einordnung nach Risikoklassen (Standard, wichtig, kritisch)
 - **Herstellerpflichten & SBOM** — Pflichten für Hersteller inkl. Software Bill of Materials
-- **Omnibus & Parallelpflichten** — Zusammenspiel mit NIS2, DORA, KI-VO und dem Digital-Omnibus-Vorschlag
+- **Omnibus & Parallelpflichten** — Zusammenspiel mit NIS2, DORA, KI-VO, der Maschinenverordnung (EU) 2023/1230 und dem Digital-Omnibus-Vorschlag
 - **CE-Kennzeichnung** — interaktive Checkliste über 6 Schritte (Konformitätsbewertung, technische Dokumentation, Konformitätserklärung, CE-Zeichen, Nutzerinformationen, laufende Pflichten) mit Fortschrittsbalken
 - **Meldegenerator** — Meldefristenrechner nach Art. 14 CRA (24h-Frühwarnung, 72h-Meldung, Abschlussbericht) sowie ein Meldungstext-Generator mit Kopierfunktion
+- **Meldeportale EU** — durchsuchbare Übersicht der nationalen CSIRTs/Kontaktstellen je EU-Mitgliedstaat für CRA-Meldungen (mit Status-Hinweis zur ENISA Single Reporting Platform)
+- **RACI-Generator** — Verantwortlichkeitsmatrix für die Pflege von SBOM, Konformitätserklärung (DoC) und CE-Kennzeichnung über den Produktlebenszyklus, personalisierbar mit eigenen Team-/Rollennamen und Exportfunktion
 - **Glossar** — durchsuchbare Übersicht aller im Entscheidungsbaum verlinkten Begriffe
 
 ## Eigenschaften
