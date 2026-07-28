@@ -19,6 +19,8 @@ Jeder Push auf `main` aktualisiert diese Seite automatisch — kein separater De
 - **Produktklassen** — Einordnung nach Risikoklassen (Standard, wichtig, kritisch)
 - **Herstellerpflichten & SBOM** — Pflichten für Hersteller inkl. Software Bill of Materials
 - **Omnibus & Parallelpflichten** — Zusammenspiel mit NIS2, DORA, KI-VO und dem Digital-Omnibus-Vorschlag
+- **CE-Kennzeichnung** — interaktive Checkliste über 6 Schritte (Konformitätsbewertung, technische Dokumentation, Konformitätserklärung, CE-Zeichen, Nutzerinformationen, laufende Pflichten) mit Fortschrittsbalken
+- **Meldegenerator** — Meldefristenrechner nach Art. 14 CRA (24h-Frühwarnung, 72h-Meldung, Abschlussbericht) sowie ein Meldungstext-Generator mit Kopierfunktion
 - **Glossar** — durchsuchbare Übersicht aller im Entscheidungsbaum verlinkten Begriffe
 
 ## Eigenschaften

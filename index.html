@@ -268,6 +268,64 @@
   .raci-note h3 { margin: 0 0 10px; font-family: var(--font-serif); font-weight: 500; font-size: 16.5px; color: var(--teal-ink); }
   .raci-note ul { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
 
+  /* ---------- Forms (CE-Checkliste + Meldegenerator) ---------- */
+  .card-grid-single { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .form-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 18px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .field input[type="text"], .field input[type="datetime-local"], .field select, .field textarea {
+    font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); background: var(--bg-elev);
+    border: 1px solid var(--line-strong); border-radius: 10px; padding: 9px 12px; width: 100%;
+  }
+  .field textarea { resize: vertical; min-height: 64px; line-height: 1.45; font-family: var(--font-sans); }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--ink); }
+  .radio-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .radio-chip { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 8px 14px; font-size: 13.5px; cursor: pointer; color: var(--ink-soft); transition: border-color 140ms ease, background 140ms ease, color 140ms ease; }
+  .radio-chip input { accent-color: var(--ink); }
+  .radio-chip.is-active { border-color: var(--ink); color: var(--ink); background: var(--kicker-bg); }
+
+  .btn {
+    appearance: none; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-family: var(--font-mono);
+    font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; padding: 10px 20px;
+    border-radius: var(--radius-pill); cursor: pointer; transition: opacity 140ms ease; margin-top: 4px;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn.secondary { background: transparent; color: var(--ink); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Checklist */
+  .progress-wrap { margin: 4px 0 20px; }
+  .progress-track { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--kicker); border-radius: 999px; transition: width 200ms ease; }
+  .progress-label { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .checklist { list-style: none; margin: 0; padding: 0; }
+  .checklist li { display: flex; gap: 11px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); flex: 0 0 18px; cursor: pointer; }
+  .checklist label { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); cursor: pointer; }
+  .checklist label strong { color: var(--ink); font-weight: 600; }
+  .checklist li.done label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+
+  /* Fristenrechner result cards */
+  .deadline-result { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+  .deadline-card { flex: 1 1 220px; background: var(--bg-elev); border: 1px solid var(--line-strong); border-radius: var(--radius-card); padding: 16px 18px; }
+  .deadline-card .dl-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--kicker); }
+  .deadline-card .dl-date { font-family: var(--font-serif); font-size: 17px; margin: 8px 0 4px; color: var(--ink); }
+  .deadline-card .dl-remaining { font-size: 13px; color: var(--muted); }
+  .deadline-card.overdue { border-color: var(--danger-border); background: var(--danger-bg); }
+  .deadline-card.overdue .dl-remaining { color: var(--danger-ink); }
+
+  .output-box { position: relative; margin-top: 16px; }
+  .output-box pre {
+    background: var(--bg-elev); border: 1px solid var(--line-strong); border-radius: var(--radius-card);
+    padding: 46px 20px 18px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-word; color: var(--ink-soft); margin: 0;
+  }
+  .output-box .copy-btn { position: absolute; top: 10px; right: 10px; margin-top: 0; }
+  .hint-text { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .subsection-title { font-family: var(--font-serif); font-weight: 500; font-size: 19px; margin: 0 0 14px; color: var(--ink); }
+
   @media (max-width: 1400px) { .canvas-scroll { overflow-x: auto; } }
   @media (max-width: 760px) {
     .page { padding: 24px 16px 34px; }
@@ -281,7 +339,7 @@
     <div class="header-row">
       <div class="header-text">
         <h1>CRA Compliance-Cockpit</h1>
-        <div class="subtitle">Entscheidungsbaum zu Art. 14 mit klickbaren Begriffserklärungen, plus ergänzende Übersichten zu Zeitstrahl, Produktklassen, Herstellerpflichten und Parallelpflichten (NIS2 / DORA / KI-VO / Digital Omnibus).</div>
+        <div class="subtitle">Entscheidungsbaum zu Art. 14 mit klickbaren Begriffserklärungen, plus ergänzende Übersichten zu Zeitstrahl, Produktklassen, Herstellerpflichten, Parallelpflichten (NIS2 / DORA / KI-VO / Digital Omnibus), CE-Kennzeichnung und Meldungsgenerator.</div>
         <div class="stand-note">Rechtsstand: Verordnung (EU) 2024/2847 · Redaktionsstand Juli 2026 · ersetzt keine Rechtsberatung.</div>
       </div>
       <button type="button" id="themeToggle" class="theme-toggle" aria-label="Hell-/Dunkelmodus umschalten" title="Hell-/Dunkelmodus umschalten">
@@ -301,6 +359,8 @@
       <button class="tab-btn" role="tab" id="tab-btn-klassen" aria-controls="tab-klassen" aria-selected="false" tabindex="-1">Produktklassen</button>
       <button class="tab-btn" role="tab" id="tab-btn-pflichten" aria-controls="tab-pflichten" aria-selected="false" tabindex="-1">Herstellerpflichten &amp; SBOM</button>
       <button class="tab-btn" role="tab" id="tab-btn-omnibus" aria-controls="tab-omnibus" aria-selected="false" tabindex="-1">Omnibus &amp; Parallelpflichten</button>
+      <button class="tab-btn" role="tab" id="tab-btn-ce" aria-controls="tab-ce" aria-selected="false" tabindex="-1">CE-Kennzeichnung</button>
+      <button class="tab-btn" role="tab" id="tab-btn-melde" aria-controls="tab-melde" aria-selected="false" tabindex="-1">Meldegenerator</button>
       <button class="tab-btn" role="tab" id="tab-btn-glossar" aria-controls="tab-glossar" aria-selected="false" tabindex="-1">Glossar</button>
     </nav>
 
@@ -665,6 +725,188 @@
       </div>
     </section>
 
+    <!-- ============ TAB: CE-KENNZEICHNUNG CHECKLISTE ============ -->
+    <section id="tab-ce" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-ce" hidden>
+      <p class="panel-intro">Orientierungshilfe für die formalen Schritte bis zur CE-Kennzeichnung nach CRA (Art. 20, 22, 28, 30–32, Anhänge II, V, VII). <strong>Ersetzt keine Rechtsberatung und keine produktspezifische Gap-Analyse.</strong> Der Fortschritt wird nur für die aktuelle Sitzung gespeichert (kein Speichern zwischen Besuchen).</p>
+
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="ceProgressFill"></div></div>
+        <div class="progress-label" id="ceProgressLabel">0 von 0 Punkten erledigt</div>
+      </div>
+      <button type="button" class="btn secondary" id="ceResetBtn" style="margin-bottom:22px;">Zurücksetzen</button>
+
+      <div class="card-grid-single">
+        <div class="card accent-teal">
+          <span class="badge">Schritt 1</span>
+          <h3>Konformitätsbewertung (Art. 24, 32, Anhang VIII)</h3>
+          <ul class="checklist" data-ce-group>
+            <li><input type="checkbox" id="ce1-1"><label for="ce1-1">Zutreffendes Konformitätsbewertungsverfahren identifiziert (<strong>Modul A</strong> / <strong>B+C</strong> / <strong>H</strong>) je nach Produktklasse</label></li>
+            <li><input type="checkbox" id="ce1-2"><label for="ce1-2">Bei Standardprodukten: interne Fertigungskontrolle (Modul A) durchgeführt und dokumentiert</label></li>
+            <li><input type="checkbox" id="ce1-3"><label for="ce1-3">Bei wichtigen Produkten Klasse I: harmonisierte Norm vollständig angewendet <strong>oder</strong> notifizierte Stelle eingebunden</label></li>
+            <li><input type="checkbox" id="ce1-4"><label for="ce1-4">Bei wichtigen Produkten Klasse II / kritischen Produkten: notifizierte Stelle zwingend eingebunden</label></li>
+            <li><input type="checkbox" id="ce1-5"><label for="ce1-5">Ergebnis der Konformitätsbewertung dokumentiert und archiviert</label></li>
+          </ul>
+        </div>
+
+        <div class="card accent-teal">
+          <span class="badge">Schritt 2</span>
+          <h3>Technische Dokumentation (Art. 31, Anhang VII)</h3>
+          <ul class="checklist" data-ce-group>
+            <li><input type="checkbox" id="ce2-1"><label for="ce2-1">Allgemeine Produktbeschreibung inkl. Verwendungszweck erstellt</label></li>
+            <li><input type="checkbox" id="ce2-2"><label for="ce2-2">Konzeption, Entwicklung, Herstellung und Schwachstellenmanagement-Prozess dokumentiert</label></li>
+            <li><input type="checkbox" id="ce2-3"><label for="ce2-3">Bewertung der Cybersicherheitsrisiken (Risk Assessment) durchgeführt und dokumentiert</label></li>
+            <li><input type="checkbox" id="ce2-4"><label for="ce2-4">Liste angewandter harmonisierter Normen / technischer Spezifikationen erstellt (falls vorhanden)</label></li>
+            <li><input type="checkbox" id="ce2-5"><label for="ce2-5"><strong>SBOM</strong> als Teil der technischen Dokumentation hinterlegt</label></li>
+            <li><input type="checkbox" id="ce2-6"><label for="ce2-6">Dokumentation für Support-Zeitraum + 10 Jahre aufbewahrt</label></li>
+          </ul>
+        </div>
+
+        <div class="card accent-teal">
+          <span class="badge">Schritt 3</span>
+          <h3>EU-Konformitätserklärung (Art. 28, Anhang V)</h3>
+          <ul class="checklist" data-ce-group>
+            <li><input type="checkbox" id="ce3-1"><label for="ce3-1">EU-Konformitätserklärung nach Muster Anhang V erstellt</label></li>
+            <li><input type="checkbox" id="ce3-2"><label for="ce3-2">Bezugnahme auf CRA sowie ggf. weitere Harmonisierungsrechtsvorschriften (z. B. Funkanlagen-Richtlinie, Maschinenverordnung)</label></li>
+            <li><input type="checkbox" id="ce3-3"><label for="ce3-3">Erklärung liegt dem Produkt bei oder ist über QR-Code/Link zugänglich (Art. 22)</label></li>
+            <li><input type="checkbox" id="ce3-4"><label for="ce3-4">Erklärung wird nach Inverkehrbringen mindestens 10 Jahre aufbewahrt</label></li>
+          </ul>
+        </div>
+
+        <div class="card accent-orange">
+          <span class="badge orange">Schritt 4</span>
+          <h3>CE-Kennzeichnung anbringen (Art. 30, Anhang II)</h3>
+          <ul class="checklist" data-ce-group>
+            <li><input type="checkbox" id="ce4-1"><label for="ce4-1">CE-Zeichen sichtbar, lesbar und dauerhaft am Produkt angebracht</label></li>
+            <li><input type="checkbox" id="ce4-2"><label for="ce4-2">Falls physisch nicht möglich/sinnvoll: Anbringung auf Verpackung <strong>und</strong> Begleitunterlagen</label></li>
+            <li><input type="checkbox" id="ce4-3"><label for="ce4-3">Mindesthöhe 5 mm eingehalten, Proportionen des Anhang-II-Musters gewahrt</label></li>
+            <li><input type="checkbox" id="ce4-4"><label for="ce4-4">Bei Beteiligung einer notifizierten Stelle: deren Kennnummer direkt neben dem CE-Zeichen angebracht</label></li>
+            <li><input type="checkbox" id="ce4-5"><label for="ce4-5">CE-Zeichen vor Inverkehrbringen angebracht (nicht nachträglich)</label></li>
+          </ul>
+        </div>
+
+        <div class="card accent-orange">
+          <span class="badge orange">Schritt 5</span>
+          <h3>Nutzerinformationen &amp; Kennzeichnung (Art. 13 Abs. 15–23, Anhang II)</h3>
+          <ul class="checklist" data-ce-group>
+            <li><input type="checkbox" id="ce5-1"><label for="ce5-1">Name, registrierter Handelsname/-marke und Kontaktanschrift des Herstellers auf Produkt/Verpackung/Dokumentation</label></li>
+            <li><input type="checkbox" id="ce5-2"><label for="ce5-2">Eindeutige Typen-, Chargen- oder Seriennummer zur Produktidentifikation</label></li>
+            <li><input type="checkbox" id="ce5-3"><label for="ce5-3">Angabe des Support-Zeitraums für Sicherheitsupdates</label></li>
+            <li><input type="checkbox" id="ce5-4"><label for="ce5-4">Nutzerinformationen zu bestimmungsgemäßer Verwendung und bekannten Restrisiken</label></li>
+            <li><input type="checkbox" id="ce5-5"><label for="ce5-5">Hinweise zu Update-Mechanismus und Meldekanal für Sicherheitsforschende</label></li>
+          </ul>
+        </div>
+
+        <div class="card accent-gray">
+          <span class="badge gray">Schritt 6</span>
+          <h3>Marktbereitstellung &amp; laufende Pflichten</h3>
+          <ul class="checklist" data-ce-group>
+            <li><input type="checkbox" id="ce6-1"><label for="ce6-1">Übergangsfristen für Bestandsprodukte geprüft (Vollanwendung ab 11.12.2027)</label></li>
+            <li><input type="checkbox" id="ce6-2"><label for="ce6-2">Prozess zur Aktualisierung der technischen Dokumentation bei Produktänderungen etabliert</label></li>
+            <li><input type="checkbox" id="ce6-3"><label for="ce6-3">Verantwortlichkeiten (RACI) für SBOM-, DoC- und CE-Pflege über den Produktlebenszyklus zugewiesen</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sources">
+        <h4>Quellen</h4>
+        <ol>
+          <li><a href="https://www.cyberresilienceact.eu/de/annexes.html" target="_blank" rel="noopener">cyberresilienceact.eu – Anhänge I–VIII: Wesentliche Anforderungen &amp; Produktlisten</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/de/policies/cra-summary" target="_blank" rel="noopener">Europäische Kommission – Cyberresilienzgesetz: Zusammenfassung des Legislativtexts</a></li>
+          <li><a href="https://www.cyberresilienceact.eu/de/regulation.html" target="_blank" rel="noopener">cyberresilienceact.eu – Die Cyberresilienz-Verordnung</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TAB: MELDUNGSGENERATOR / MELDEFRISTENBERECHNUNG ============ -->
+    <section id="tab-melde" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-melde" hidden>
+      <p class="panel-intro">Berechnet die Meldefristen nach Art. 14 CRA ausgehend vom Zeitpunkt der Kenntnisnahme und erstellt eine Textvorlage für die jeweilige Meldung. <strong>Ersetzt nicht die Einreichung über die ENISA Single Reporting Platform / das zuständige CSIRT</strong> und keine Rechtsberatung.</p>
+
+      <h3 class="subsection-title">1. Meldefristenrechner</h3>
+      <div class="radio-group" id="fristTypGroup" role="radiogroup" aria-label="Meldungstyp">
+        <label class="radio-chip"><input type="radio" name="fristTyp" value="aktiv" checked> Aktiv ausgenutzte Schwachstelle</label>
+        <label class="radio-chip"><input type="radio" name="fristTyp" value="vorfall"> Schwerwiegender Vorfall</label>
+      </div>
+
+      <div class="form-grid" style="margin-top:16px;">
+        <div class="field">
+          <label for="fristKenntnis">Kenntnisnahme (Datum &amp; Uhrzeit)</label>
+          <input type="datetime-local" id="fristKenntnis">
+        </div>
+        <div class="field" id="fristAbhilfeField">
+          <label for="fristAbhilfe">Abhilfemaßnahme verfügbar seit (optional)</label>
+          <input type="datetime-local" id="fristAbhilfe">
+        </div>
+      </div>
+      <button type="button" class="btn" id="fristCalcBtn">Fristen berechnen</button>
+
+      <div class="deadline-result" id="fristResult" style="display:none;"></div>
+
+      <div style="margin-top:36px; padding-top:26px; border-top:1px dashed var(--line-strong);">
+        <h3 class="subsection-title">2. Meldungstext-Generator</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="genArt">Meldungsart</label>
+            <select id="genArt">
+              <option value="fruehwarnung">24h-Frühwarnung</option>
+              <option value="72h">72h-Meldung</option>
+              <option value="abschluss">Abschlussbericht</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="genProdukt">Produkt / Modell / Version</label>
+            <input type="text" id="genProdukt" placeholder="z. B. SecureRouter X200, FW 3.4.1">
+          </div>
+          <div class="field">
+            <label for="genHersteller">Hersteller</label>
+            <input type="text" id="genHersteller" placeholder="Firmenname">
+          </div>
+          <div class="field">
+            <label for="genCve">CVE-Kennung (optional)</label>
+            <input type="text" id="genCve" placeholder="CVE-2026-XXXXX">
+          </div>
+          <div class="field" data-gen-for="72h abschluss">
+            <label for="genCvss">CVSS-Score (optional)</label>
+            <input type="text" id="genCvss" placeholder="z. B. 9.1 (Critical)">
+          </div>
+          <div class="field full">
+            <label for="genBeschreibung">Kurzbeschreibung der Schwachstelle / des Vorfalls</label>
+            <textarea id="genBeschreibung" placeholder="Was ist passiert, wie wurde es entdeckt?"></textarea>
+          </div>
+          <div class="field full" data-gen-for="72h abschluss">
+            <label for="genBetroffene">Betroffene Systeme / Versionen</label>
+            <textarea id="genBetroffene" placeholder="Welche Produktversionen / Konfigurationen sind betroffen?"></textarea>
+          </div>
+          <div class="field full" data-gen-for="72h abschluss">
+            <label for="genAuswirkung">Auswirkungen</label>
+            <textarea id="genAuswirkung" placeholder="Auswirkungen auf Vertraulichkeit, Integrität, Verfügbarkeit"></textarea>
+          </div>
+          <div class="field full" data-gen-for="abschluss">
+            <label for="genUrsache">Ursachenanalyse</label>
+            <textarea id="genUrsache" placeholder="Root Cause der Schwachstelle / des Vorfalls"></textarea>
+          </div>
+          <div class="field full" data-gen-for="72h abschluss">
+            <label for="genAbhilfe">Ergriffene / geplante Abhilfemaßnahmen</label>
+            <textarea id="genAbhilfe" placeholder="Patch, Workaround, Kommunikation an Nutzer"></textarea>
+          </div>
+        </div>
+        <button type="button" class="btn" id="genCreateBtn">Text generieren</button>
+
+        <div class="output-box" id="genOutputWrap" style="display:none;">
+          <button type="button" class="btn secondary copy-btn" id="genCopyBtn">Kopieren</button>
+          <pre id="genOutput"></pre>
+        </div>
+        <p class="hint-text">Der generierte Text ist eine Vorlage zur internen Vorbereitung. Er ersetzt nicht die Einreichung über die ENISA Single Reporting Platform oder das zuständige CSIRT und keine Rechtsberatung.</p>
+      </div>
+
+      <div class="sources">
+        <h4>Quellen</h4>
+        <ol>
+          <li><a href="https://www.eucybersecurity.org/en/article-14" target="_blank" rel="noopener">EU Cybersecurity Compliance Hub – Article 14 Vulnerability Reporting &amp; Notification Obligations</a></li>
+          <li><a href="https://www.cyberresilienceact.eu/de/regulation.html" target="_blank" rel="noopener">cyberresilienceact.eu – Die Cyberresilienz-Verordnung</a></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ============ TAB 6: GLOSSAR ============ -->
     <section id="tab-glossar" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-glossar" hidden>
       <p class="panel-intro">Alle im Entscheidungsbaum verlinkten Begriffe in einer durchsuchbaren Übersicht.</p>
@@ -823,6 +1065,192 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTooltip(); });
     window.addEventListener('scroll', () => { if (activeTermBtn) positionTooltip(activeTermBtn); }, { passive: true });
     window.addEventListener('resize', () => { if (activeTermBtn) positionTooltip(activeTermBtn); });
+
+    // ---------- CE-Kennzeichnung Checkliste ----------
+    const ceCheckboxes = Array.from(document.querySelectorAll('#tab-ce .checklist input[type="checkbox"]'));
+    const ceProgressFill = document.getElementById('ceProgressFill');
+    const ceProgressLabel = document.getElementById('ceProgressLabel');
+
+    function updateCeProgress() {
+      const total = ceCheckboxes.length;
+      const done = ceCheckboxes.filter((cb) => cb.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      ceProgressFill.style.width = pct + '%';
+      ceProgressLabel.textContent = `${done} von ${total} Punkten erledigt (${pct}%)`;
+    }
+    ceCheckboxes.forEach((cb) => {
+      cb.addEventListener('change', () => {
+        cb.closest('li').classList.toggle('done', cb.checked);
+        updateCeProgress();
+      });
+    });
+    const ceResetBtn = document.getElementById('ceResetBtn');
+    if (ceResetBtn) {
+      ceResetBtn.addEventListener('click', () => {
+        ceCheckboxes.forEach((cb) => { cb.checked = false; cb.closest('li').classList.remove('done'); });
+        updateCeProgress();
+      });
+    }
+    updateCeProgress();
+
+    // ---------- Meldefristenrechner ----------
+    const fristKenntnis = document.getElementById('fristKenntnis');
+    const fristAbhilfe = document.getElementById('fristAbhilfe');
+    const fristAbhilfeField = document.getElementById('fristAbhilfeField');
+    const fristResult = document.getElementById('fristResult');
+    const deDateFmt = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+
+    function syncFristTypVisibility() {
+      const typEl = document.querySelector('input[name="fristTyp"]:checked');
+      const typ = typEl ? typEl.value : 'aktiv';
+      fristAbhilfeField.style.display = typ === 'aktiv' ? '' : 'none';
+      document.querySelectorAll('#fristTypGroup .radio-chip').forEach((chip) => {
+        chip.classList.toggle('is-active', chip.querySelector('input').checked);
+      });
+    }
+    document.querySelectorAll('input[name="fristTyp"]').forEach((r) => r.addEventListener('change', syncFristTypVisibility));
+    syncFristTypVisibility();
+
+    function formatRemaining(ms) {
+      const overdue = ms < 0;
+      const abs = Math.abs(ms);
+      const days = Math.floor(abs / 86400000);
+      const hours = Math.floor((abs % 86400000) / 3600000);
+      const mins = Math.floor((abs % 3600000) / 60000);
+      const parts = [];
+      if (days) parts.push(days + (days === 1 ? ' Tag' : ' Tage'));
+      parts.push(hours + ' Std.');
+      if (!days) parts.push(mins + ' Min.');
+      const text = parts.join(' ');
+      return overdue ? `Frist überschritten seit ${text}` : `Verbleibend: ${text}`;
+    }
+
+    function renderDeadlineCard(label, date) {
+      const overdue = date.getTime() < Date.now();
+      return `<div class="deadline-card ${overdue ? 'overdue' : ''}">
+        <div class="dl-label">${label}</div>
+        <div class="dl-date">${deDateFmt.format(date)}</div>
+        <div class="dl-remaining">${formatRemaining(date.getTime() - Date.now())}</div>
+      </div>`;
+    }
+
+    const fristCalcBtn = document.getElementById('fristCalcBtn');
+    if (fristCalcBtn) {
+      fristCalcBtn.addEventListener('click', () => {
+        if (!fristKenntnis.value) { fristKenntnis.focus(); return; }
+        const kenntnis = new Date(fristKenntnis.value);
+        const typEl = document.querySelector('input[name="fristTyp"]:checked');
+        const typ = typEl ? typEl.value : 'aktiv';
+        const fruehwarnung = new Date(kenntnis.getTime() + 24 * 3600000);
+        const meldung72h = new Date(kenntnis.getTime() + 72 * 3600000);
+
+        let abschlussHtml;
+        if (typ === 'aktiv') {
+          if (fristAbhilfe.value) {
+            const abhilfe = new Date(fristAbhilfe.value);
+            const abschluss = new Date(abhilfe.getTime() + 14 * 86400000);
+            abschlussHtml = renderDeadlineCard('Abschlussbericht (14 Tage nach Abhilfemaßnahme)', abschluss);
+          } else {
+            abschlussHtml = `<div class="deadline-card">
+              <div class="dl-label">Abschlussbericht</div>
+              <div class="dl-date" style="font-size:14.5px;">Spätestens 14 Tage nach Verfügbarkeit der Korrektur-/Abhilfemaßnahme</div>
+              <div class="dl-remaining">Datum der Abhilfemaßnahme oben eintragen, um die genaue Frist zu berechnen</div>
+            </div>`;
+          }
+        } else {
+          const abschluss = new Date(kenntnis.getTime() + 30 * 86400000);
+          abschlussHtml = renderDeadlineCard('Abschlussbericht (≈ 1 Monat nach Meldung)', abschluss);
+        }
+
+        fristResult.innerHTML = renderDeadlineCard('24h-Frühwarnung', fruehwarnung) + renderDeadlineCard('72h-Meldung', meldung72h) + abschlussHtml;
+        fristResult.style.display = 'flex';
+      });
+    }
+
+    // ---------- Meldungstext-Generator ----------
+    const genArt = document.getElementById('genArt');
+    function syncGenVisibility() {
+      const art = genArt.value;
+      document.querySelectorAll('[data-gen-for]').forEach((el) => {
+        const list = el.dataset.genFor.split(' ');
+        el.style.display = list.includes(art) ? '' : 'none';
+      });
+    }
+    if (genArt) {
+      genArt.addEventListener('change', syncGenVisibility);
+      syncGenVisibility();
+    }
+
+    function genVal(id) {
+      const el = document.getElementById(id);
+      const v = el ? el.value.trim() : '';
+      return v.length ? v : '[bitte ergänzen]';
+    }
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) { /* fall through to fallback */ }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    const genCreateBtn = document.getElementById('genCreateBtn');
+    if (genCreateBtn) {
+      genCreateBtn.addEventListener('click', () => {
+        const art = genArt.value;
+        const produkt = genVal('genProdukt');
+        const hersteller = genVal('genHersteller');
+        const cveRaw = document.getElementById('genCve').value.trim();
+        const cve = cveRaw.length ? cveRaw : 'nicht bekannt / noch nicht zugewiesen';
+        const cvssRaw = document.getElementById('genCvss').value.trim();
+        const cvss = cvssRaw.length ? cvssRaw : 'nicht bekannt';
+        const beschreibung = genVal('genBeschreibung');
+        const betroffene = genVal('genBetroffene');
+        const auswirkung = genVal('genAuswirkung');
+        const ursache = genVal('genUrsache');
+        const abhilfe = genVal('genAbhilfe');
+        const now = deDateFmt.format(new Date());
+
+        let text = '';
+        if (art === 'fruehwarnung') {
+          text = `FRÜHWARNUNG NACH ART. 14 ABS. 2 CRA (24H)\nMeldung an: ENISA Single Reporting Platform / zuständiges nationales CSIRT\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}\nCVE (falls bekannt): ${cve}\n\nKurzbeschreibung:\n${beschreibung}\n\nHinweis: Diese Erstmeldung ist bewusst knapp gehalten (Art. 14 Abs. 2 CRA) – Ziel ist Geschwindigkeit, nicht Vollständigkeit. Eine detaillierte 72h-Meldung folgt.`;
+        } else if (art === '72h') {
+          text = `72H-MELDUNG NACH ART. 14 ABS. 2 CRA\nMeldung an: ENISA Single Reporting Platform / zuständiges nationales CSIRT\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}\nCVE-Kennung: ${cve}\nCVSS-Score: ${cvss}\n\nBeschreibung der Schwachstelle / des Vorfalls:\n${beschreibung}\n\nBetroffene Systeme / Versionen:\n${betroffene}\n\nAuswirkungen:\n${auswirkung}\n\nErgriffene oder geplante Abhilfemaßnahmen:\n${abhilfe}`;
+        } else {
+          text = `ABSCHLUSSBERICHT NACH ART. 14 ABS. 3 CRA\nMeldung an: ENISA Single Reporting Platform / zuständiges nationales CSIRT\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}\nCVE-Kennung: ${cve}\nCVSS-Score: ${cvss}\n\nUrsachenanalyse:\n${ursache}\n\nUmgesetzte Behebung / Abhilfemaßnahmen:\n${abhilfe}\n\nBestätigung: Betroffene Nutzer wurden informiert. [Ja/Nein – bitte ergänzen]`;
+        }
+
+        document.getElementById('genOutput').textContent = text;
+        document.getElementById('genOutputWrap').style.display = 'block';
+      });
+    }
+
+    const genCopyBtn = document.getElementById('genCopyBtn');
+    if (genCopyBtn) {
+      genCopyBtn.addEventListener('click', async () => {
+        const text = document.getElementById('genOutput').textContent;
+        const ok = await copyText(text);
+        const orig = 'Kopieren';
+        genCopyBtn.textContent = ok ? 'Kopiert ✓' : 'Kopieren fehlgeschlagen';
+        setTimeout(() => { genCopyBtn.textContent = orig; }, 1600);
+      });
+    }
 
     // ---------- Glossar tab ----------
     const glossaryGrid = document.getElementById('glossaryGrid');
