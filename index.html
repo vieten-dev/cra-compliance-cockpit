@@ -434,7 +434,7 @@
         <div class="label" style="left: 846px; top: 230px;">Ja</div>
         <div class="label" style="left: 548px; top: 396px;">Nein</div>
         <div class="green-box" style="left: 900px; top: 213px; width: 402px; height: 60px;"><span><button type="button" class="term" data-term="meldepflicht" style="color:var(--green-ink); border-bottom-color:color-mix(in oklab, var(--green-ink) 55%, transparent);">Meldepflicht</button>: aktiv ausgenutzte Schwachstelle</span></div>
-        <div class="small-note" style="left: 1148px; top: 132px; width: 185px;">Meldung über <button type="button" class="term" data-term="enisa-srp">ENISA-Plattform</button><br>/ zuständiges <button type="button" class="term" data-term="csirt">CSIRT</button></div>
+        <div class="small-note" style="left: 1148px; top: 132px; width: 185px;">Meldung über <button type="button" class="term" data-term="enisa-srp">ENISA-Plattform</button><br>an zuständiges <button type="button" class="term" data-term="csirt">CSIRT</button></div>
         <div class="deadline-green" style="left: 900px; top: 282px; width: 128px; height: 86px;"><span><button type="button" class="term" data-term="fruehwarnung" style="border-bottom-color:rgba(95,143,104,0.6);">24h<br>Frühwarnung</button></span></div>
         <div class="deadline-green" style="left: 1036px; top: 282px; width: 118px; height: 86px;"><span><button type="button" class="term" data-term="meldung-72h" style="border-bottom-color:rgba(95,143,104,0.6);">72h<br>Meldung</button></span></div>
         <div class="report-box report-green" style="left: 1172px; top: 282px; width: 178px; height: 86px;"><span><button type="button" class="term" data-term="abschlussbericht" style="border-bottom-color:rgba(95,143,104,0.6);">Abschlussbericht</button><br>spätestens 14 Tage<br>nach Korrektur-/<br>Abhilfemaßnahme</span></div>
@@ -492,7 +492,7 @@
         <div class="tl-item">
           <div class="tl-date">11. September 2026</div>
           <div class="tl-title">Meldepflichten nach Art. 14 gelten – für alle Produktklassen</div>
-          <div class="tl-desc">24h-Frühwarnung, 72h-Meldung und 14-Tage-Abschlussbericht über die ENISA Single Reporting Platform; diese muss ab diesem Datum betriebsbereit sein. Gilt unabhängig von Standard-, Klasse-I/II- oder kritischer Einstufung.</div>
+          <div class="tl-desc">24h-Frühwarnung, 72h-Meldung und Abschlussbericht (Schwachstelle: 14 Tage nach verfügbarer Abhilfemaßnahme; schwerwiegender Vorfall: 1 Monat nach der 72h-Meldung) über die ENISA Single Reporting Platform, die seit diesem Datum in Betrieb ist. Gilt unabhängig von Standard-, Klasse-I/II- oder kritischer Einstufung.</div>
         </div>
         <div class="tl-item">
           <div class="tl-date">11. Dezember 2026</div>
@@ -687,8 +687,8 @@
           <tr>
             <td><strong>CRA</strong> (Art. 14)</td>
             <td>Hersteller von Produkten mit digitalen Elementen</td>
-            <td>ENISA Single Reporting Platform / nationales CSIRT</td>
-            <td>24h Frühwarnung / 72h Meldung / 14 Tage Abschlussbericht</td>
+            <td>ENISA Single Reporting Platform (an koordinierendes CSIRT und ENISA)</td>
+            <td>24h Frühwarnung / 72h Meldung / Abschlussbericht: 14 Tage nach Abhilfemaßnahme (Schwachstelle) bzw. 1 Monat nach der 72h-Meldung (schwerwiegender Vorfall)</td>
             <td>Referenzrahmen dieser Übersicht – horizontal, produktbezogen</td>
           </tr>
           <tr>
@@ -735,7 +735,7 @@
         <ul>
           <li>Ein Vorfall = <strong>ein Ticket</strong> als gemeinsame Faktenbasis, aus dem die jeweiligen CRA-, NIS2- und DORA-Meldungen abgeleitet werden – Kriterien bleiben rechtlich eigenständig.</li>
           <li><strong>2nd Line</strong> (Security/Compliance) bewertet die Meldeschwellen (aktive Ausnutzung, schwerwiegender Vorfall); <strong>3rd Line</strong> (Audit) prüft nachgelagert Vollständigkeit und Fristwahrung.</li>
-          <li><strong>ITIL-Bezug:</strong> Der im Incident-Management-Prozess dokumentierte Zeitpunkt „Kenntnisnahme“ ist der Startpunkt aller Fristen (24h/72h) – nicht der Zeitpunkt der vollständigen Analyse.</li>
+          <li><strong>ITIL-Bezug:</strong> Der im Incident-Management-Prozess dokumentierte Zeitpunkt „Kenntnisnahme“ ist der Startpunkt der 24h- und der 72h-Frist – nicht der Zeitpunkt der vollständigen Analyse.</li>
         </ul>
       </div>
 
@@ -845,7 +845,7 @@
 
     <!-- ============ TAB: MELDUNGSGENERATOR / MELDEFRISTENBERECHNUNG ============ -->
     <section id="tab-melde" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-melde" hidden>
-      <p class="panel-intro">Berechnet die Meldefristen nach Art. 14 CRA ausgehend vom Zeitpunkt der Kenntnisnahme und erstellt eine Textvorlage für die jeweilige Meldung. <strong>Ersetzt nicht die Einreichung über die ENISA Single Reporting Platform / das zuständige CSIRT</strong> und keine Rechtsberatung.</p>
+      <p class="panel-intro">Berechnet die Meldefristen nach Art. 14 CRA ausgehend vom Zeitpunkt der Kenntnisnahme und erstellt eine Textvorlage für die jeweilige Meldung. <strong>Ersetzt nicht die Einreichung über die ENISA Single Reporting Platform</strong> und keine Rechtsberatung.</p>
 
       <h3 class="subsection-title">1. Meldefristenrechner</h3>
       <div class="radio-group" id="fristTypGroup" role="radiogroup" aria-label="Meldungstyp">
@@ -862,6 +862,10 @@
           <label for="fristAbhilfe">Abhilfemaßnahme verfügbar seit (optional)</label>
           <input type="datetime-local" id="fristAbhilfe">
         </div>
+        <div class="field" id="fristMeldungField">
+          <label for="fristMeldung">72h-Meldung übermittelt am (optional)</label>
+          <input type="datetime-local" id="fristMeldung">
+        </div>
       </div>
       <button type="button" class="btn" id="fristCalcBtn">Fristen berechnen</button>
 
@@ -870,6 +874,13 @@
       <div style="margin-top:36px; padding-top:26px; border-top:1px dashed var(--line-strong);">
         <h3 class="subsection-title">2. Meldungstext-Generator</h3>
         <div class="form-grid">
+          <div class="field">
+            <label for="genTyp">Anlass der Meldung</label>
+            <select id="genTyp">
+              <option value="aktiv">Aktiv ausgenutzte Schwachstelle</option>
+              <option value="vorfall">Schwerwiegender Vorfall</option>
+            </select>
+          </div>
           <div class="field">
             <label for="genArt">Meldungsart</label>
             <select id="genArt">
@@ -886,13 +897,33 @@
             <label for="genHersteller">Hersteller</label>
             <input type="text" id="genHersteller" placeholder="Firmenname">
           </div>
-          <div class="field">
+          <div class="field" data-gen-typ="aktiv">
             <label for="genCve">CVE-Kennung (optional)</label>
             <input type="text" id="genCve" placeholder="CVE-2026-XXXXX">
           </div>
-          <div class="field" data-gen-for="72h abschluss">
+          <div class="field" data-gen-for="72h abschluss" data-gen-typ="aktiv">
             <label for="genCvss">CVSS-Score (optional)</label>
             <input type="text" id="genCvss" placeholder="z. B. 9.1 (Critical)">
+          </div>
+          <div class="field" data-gen-for="fruehwarnung" data-gen-typ="vorfall">
+            <label for="genVerdacht">Verdacht auf rechtswidrige oder böswillige Handlung</label>
+            <select id="genVerdacht">
+              <option value="">bitte wählen</option>
+              <option value="Ja">Ja</option>
+              <option value="Nein">Nein</option>
+            </select>
+          </div>
+          <div class="field" data-gen-for="fruehwarnung" data-gen-typ="vorfall">
+            <label for="genStaaten">Mitgliedstaaten der Bereitstellung (soweit bekannt)</label>
+            <input type="text" id="genStaaten" placeholder="z. B. Deutschland, Österreich, Frankreich">
+          </div>
+          <div class="field" data-gen-for="72h" data-gen-typ="vorfall">
+            <label for="genSensibel">Sensibilität der gemeldeten Informationen</label>
+            <input type="text" id="genSensibel" placeholder="Einstufung aus Sicht des Herstellers">
+          </div>
+          <div class="field" data-gen-for="abschluss" data-gen-typ="vorfall">
+            <label for="genSchweregrad">Schweregrad des Vorfalls</label>
+            <input type="text" id="genSchweregrad" placeholder="z. B. hoch, mit kurzer Begründung">
           </div>
           <div class="field full">
             <label for="genBeschreibung">Kurzbeschreibung der Schwachstelle / des Vorfalls</label>
@@ -914,6 +945,10 @@
             <label for="genAbhilfe">Ergriffene / geplante Abhilfemaßnahmen</label>
             <textarea id="genAbhilfe" placeholder="Patch, Workaround, Kommunikation an Nutzer"></textarea>
           </div>
+          <div class="field full" data-gen-for="72h" data-gen-typ="vorfall">
+            <label for="genNutzer">Mögliche Maßnahmen der Nutzer</label>
+            <textarea id="genNutzer" placeholder="Was können Nutzer selbst tun, um die Auswirkungen zu mindern?"></textarea>
+          </div>
         </div>
         <button type="button" class="btn" id="genCreateBtn">Text generieren</button>
 
@@ -921,7 +956,7 @@
           <button type="button" class="btn secondary copy-btn" id="genCopyBtn">Kopieren</button>
           <pre id="genOutput"></pre>
         </div>
-        <p class="hint-text">Der generierte Text ist eine Vorlage zur internen Vorbereitung. Er ersetzt nicht die Einreichung über die ENISA Single Reporting Platform oder das zuständige CSIRT und keine Rechtsberatung.</p>
+        <p class="hint-text">Der generierte Text ist eine Vorlage zur internen Vorbereitung. Er ersetzt nicht die Einreichung über die ENISA Single Reporting Platform und keine Rechtsberatung.</p>
       </div>
 
       <div class="sources">
@@ -929,18 +964,21 @@
         <ol>
           <li><a href="https://www.eucybersecurity.org/en/article-14" target="_blank" rel="noopener">EU Cybersecurity Compliance Hub – Article 14 Vulnerability Reporting &amp; Notification Obligations</a></li>
           <li><a href="https://www.cyberresilienceact.eu/de/regulation.html" target="_blank" rel="noopener">cyberresilienceact.eu – Die Cyberresilienz-Verordnung</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj/deu" target="_blank" rel="noopener">EUR-Lex – Verordnung (EU) 2024/2847, Art. 14 Abs. 2 und 4</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener">Europäische Kommission – Cyber Resilience Act: Reporting obligations</a></li>
+          <li><a href="https://www.enisa.europa.eu/topics/product-security/vulnerability-services/eu-incident-response-and-cyber-crisis-management/single-reporting-platform-srp/frequently-asked-questions" target="_blank" rel="noopener">ENISA – Single Reporting Platform: Frequently Asked Questions</a></li>
         </ol>
       </div>
     </section>
 
     <!-- ============ TAB: MELDEPORTALE JE MITGLIEDSTAAT ============ -->
     <section id="tab-portale" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-portale" hidden>
-      <p class="panel-intro">Ab dem <strong>11.09.2026</strong> erfolgt die CRA-Meldung zentral über die <strong>ENISA Single Reporting Platform (SRP)</strong> nach Art. 16 CRA. Die Plattform leitet jede Meldung automatisch an das <strong>CSIRT am Ort der Hauptniederlassung des Herstellers</strong> (Art. 14 Abs. 7) sowie gleichzeitig an ENISA weiter; das empfangende CSIRT verteilt sie ohne Verzögerung an die CSIRTs der übrigen Mitgliedstaaten, in denen das Produkt bereitgestellt wird. Die folgende Tabelle listet die aktuell von ENISA benannten nationalen CSIRTs/Kontaktstellen je Mitgliedstaat – als Orientierung, bis die SRP produktiv ist. <strong>Ersetzt keine Rechtsberatung</strong>; Kontaktdaten können sich ändern – vor einer Meldung stets die verlinkte Quelle prüfen.</p>
+      <p class="panel-intro">Seit dem <strong>11.09.2026</strong> erfolgt die CRA-Meldung zentral über die <strong>ENISA Single Reporting Platform (SRP)</strong> nach Art. 16 CRA. Der Hersteller wählt dort das als Koordinator benannte <strong>CSIRT am Ort seiner Hauptniederlassung</strong> (Art. 14 Abs. 7) aus; ENISA erhält gleichzeitig Zugriff auf die Meldung; das empfangende CSIRT verteilt sie ohne Verzögerung an die CSIRTs der übrigen Mitgliedstaaten, in denen das Produkt bereitgestellt wird. Die folgende Tabelle listet nationale CSIRTs/Kontaktstellen je Mitgliedstaat als Orientierung und für Rückfragen, nicht als alternativen Meldeweg; maßgeblich ist die <a style="color:inherit;" href="https://www.enisa.europa.eu/topics/product-security/vulnerability-services/eu-incident-response-and-cyber-crisis-management/single-reporting-platform-srp/list-of-csirts-designated-as-coordinators" target="_blank" rel="noopener">ENISA-Liste der als Koordinatoren benannten CSIRTs</a>. <strong>Ersetzt keine Rechtsberatung</strong>; Kontaktdaten können sich ändern – vor einer Meldung stets die verlinkte Quelle prüfen.</p>
 
       <div class="deadline-card" style="max-width:640px; margin-bottom:22px;">
         <div class="dl-label">Status Single Reporting Platform (SRP)</div>
-        <div class="dl-date" style="font-size:14.5px;">Noch nicht produktiv (Stand Redaktionsschluss) – geplanter Go-Live 11.09.2026, Testphase vorab</div>
-        <div class="dl-remaining">Bis zum Go-Live: Meldung direkt an das zuständige nationale CSIRT gemäß Tabelle unten</div>
+        <div class="dl-date" style="font-size:14.5px;">In Betrieb seit 11.09.2026 – Meldung über <a style="color:inherit;" href="https://portal.cra-srp.enisa.europa.eu/" target="_blank" rel="noopener">portal.cra-srp.enisa.europa.eu</a> (EU Login mit Multi-Faktor-Authentifizierung erforderlich)</div>
+        <div class="dl-remaining">Bei Nichtverfügbarkeit: laut ENISA abwarten und die Meldung nachholen, sobald die Plattform wieder erreichbar ist. Bei dringendem Kommunikationsbedarf das CSIRT direkt kontaktieren – die Meldung über die SRP bleibt trotzdem erforderlich. (Stand: Dezember 2026)</div>
       </div>
 
       <input type="search" id="portaleSearch" class="glossary-search" placeholder="Mitgliedstaat oder CSIRT suchen …" aria-label="Meldeportale durchsuchen" />
@@ -950,7 +988,7 @@
         <thead>
           <tr>
             <th>Mitgliedstaat</th>
-            <th>Nationales CSIRT (Meldestelle)</th>
+            <th>Nationales CSIRT</th>
             <th>Zuständige Behörde / SPOC</th>
             <th>Kontakt</th>
           </tr>
@@ -992,7 +1030,9 @@
         <h4>Quellen</h4>
         <ol>
           <li><a href="https://www.enisa.europa.eu/topics/national-cyber-security-strategies/ncss-map/national-cyber-security-strategies-interactive-map/national-cybersecurity-organisations" target="_blank" rel="noopener">ENISA – National Cybersecurity Organisations (SPOC &amp; CSIRT je Mitgliedstaat)</a></li>
-          <li><a href="https://www.enisa.europa.eu/topics/product-security-and-certification/single-reporting-platform-srp" target="_blank" rel="noopener">ENISA – Single Reporting Platform (SRP)</a></li>
+          <li><a href="https://www.enisa.europa.eu/topics/product-security/vulnerability-services/eu-incident-response-and-cyber-crisis-management/single-reporting-platform-srp" target="_blank" rel="noopener">ENISA – Single Reporting Platform (SRP)</a></li>
+          <li><a href="https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched" target="_blank" rel="noopener">ENISA – The CRA Single Reporting Platform is launched (11.09.2026)</a></li>
+          <li><a href="https://www.enisa.europa.eu/topics/product-security/vulnerability-services/eu-incident-response-and-cyber-crisis-management/single-reporting-platform-srp/frequently-asked-questions" target="_blank" rel="noopener">ENISA – Single Reporting Platform: Frequently Asked Questions</a></li>
           <li><a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener">Europäische Kommission – Cyber Resilience Act: Reporting obligations</a></li>
           <li><a href="https://digital-strategy.ec.europa.eu/en/policies/nis2-directive-slovenia" target="_blank" rel="noopener">Europäische Kommission – NIS2 Directive implementation in Slovenia (SI-CERT)</a></li>
           <li><a href="https://www.dnsc.ro/contact" target="_blank" rel="noopener">DNSC Rumänien – Kontaktseite</a></li>
@@ -1101,12 +1141,12 @@
       cve: { title: "CVE", text: "„Common Vulnerabilities and Exposures“ – ein eindeutiger, öffentlicher Bezeichner für eine bekannte Schwachstelle, der die Kommunikation zwischen Herstellern, Forschenden und Behörden erleichtert." },
       "exploit-techniken": { title: "Auth-Bypass, Privilege Escalation, RCE", text: "Technische Angriffstypen: Umgehung der Authentifizierung (Auth-Bypass), Erlangung höherer Rechte (Privilege Escalation) und Remote Code Execution (Ausführung von Schadcode aus der Ferne) – klassische Indikatoren für eine aktiv ausgenutzte Schwachstelle." },
       meldepflicht: { title: "Meldepflicht", text: "Gesetzlich vorgeschriebene, fristgebundene Meldung an ENISA und das zuständige CSIRT gemäß Art. 14 CRA, sobald die jeweilige Meldeschwelle (aktive Ausnutzung oder schwerwiegender Vorfall) erreicht ist." },
-      "enisa-srp": { title: "ENISA Single Reporting Platform", text: "Zentrale EU-Meldeplattform, über die Hersteller ihre Meldungen nach Art. 14 einreichen; die Plattform leitet die Informationen automatisch an das zuständige nationale CSIRT weiter. Muss ab 11. September 2026 betriebsbereit sein." },
+      "enisa-srp": { title: "ENISA Single Reporting Platform", text: "Zentrale EU-Meldeplattform, über die Hersteller ihre Meldungen nach Art. 14 einreichen; die Meldung geht gleichzeitig an das als Koordinator benannte CSIRT und an ENISA. Seit 11. September 2026 in Betrieb." },
       csirt: { title: "CSIRT", text: "„Computer Security Incident Response Team“ – nationale Stelle für die operative Bearbeitung von Sicherheitsvorfällen und Schwachstellenmeldungen, z. B. das BSI in Deutschland." },
-      fruehwarnung: { title: "24h-Frühwarnung", text: "Erste, bewusst knapp gehaltene Meldung an ENISA innerhalb von 24 Stunden nach Kenntnisnahme (Art. 14 Abs. 2 CRA). Ziel ist Geschwindigkeit, nicht Vollständigkeit." },
-      "meldung-72h": { title: "72h-Meldung", text: "Detaillierte Folgemeldung innerhalb von 72 Stunden mit Produktidentifikation, Schwachstellenbeschreibung, Schweregrad, Auswirkungen sowie ergriffenen oder geplanten Abhilfemaßnahmen (Art. 14 Abs. 2 CRA)." },
-      abschlussbericht: { title: "Abschlussbericht", text: "Vollständiger Bericht spätestens 14 Tage nach verfügbarer Korrektur- oder Abhilfemaßnahme mit CVE-Kennung, CVSS-Score, Ursachenanalyse, umgesetzter Behebung und Bestätigung, dass Nutzer informiert wurden (Art. 14 Abs. 3 CRA)." },
-      "schwerwiegender-vorfall": { title: "Schwerwiegender Vorfall", text: "Ein Vorfall mit erheblicher Auswirkung auf die Sicherheit des Produkts mit digitalen Elementen – unabhängig davon, ob eine konkrete Schwachstelle aktiv ausgenutzt wurde. Löst dieselben 24h/72h/1-Monats-Fristen aus wie eine aktiv ausgenutzte Schwachstelle." },
+      fruehwarnung: { title: "24h-Frühwarnung", text: "Erste, bewusst knapp gehaltene Meldung an ENISA innerhalb von 24 Stunden nach Kenntnisnahme (Art. 14 Abs. 2 Buchst. a bzw. Abs. 4 Buchst. a CRA). Ziel ist Geschwindigkeit, nicht Vollständigkeit." },
+      "meldung-72h": { title: "72h-Meldung", text: "Detaillierte Folgemeldung innerhalb von 72 Stunden nach Kenntnisnahme mit Produktidentifikation, Beschreibung der Schwachstelle bzw. des Vorfalls, Schweregrad, Auswirkungen sowie ergriffenen oder geplanten Abhilfemaßnahmen (Art. 14 Abs. 2 Buchst. b bzw. Abs. 4 Buchst. b CRA)." },
+      abschlussbericht: { title: "Abschlussbericht", text: "Vollständiger Bericht mit Beschreibung, Schweregrad, Auswirkungen, Ursachenanalyse und umgesetzter Behebung. Bei aktiv ausgenutzten Schwachstellen spätestens 14 Tage nach verfügbarer Korrektur- oder Abhilfemaßnahme (Art. 14 Abs. 2 Buchst. c CRA), bei schwerwiegenden Vorfällen innerhalb eines Monats nach Übermittlung der 72h-Meldung (Art. 14 Abs. 4 Buchst. c CRA)." },
+      "schwerwiegender-vorfall": { title: "Schwerwiegender Vorfall", text: "Ein Vorfall mit erheblicher Auswirkung auf die Sicherheit des Produkts mit digitalen Elementen – unabhängig davon, ob eine konkrete Schwachstelle aktiv ausgenutzt wurde. Löst dieselben 24h- und 72h-Fristen aus wie eine aktiv ausgenutzte Schwachstelle; der Abschlussbericht ist jedoch innerhalb eines Monats nach Übermittlung der 72h-Meldung fällig (Art. 14 Abs. 4 CRA)." },
       schutzziele: { title: "Verfügbarkeit, Authentizität, Integrität, Vertraulichkeit", text: "Die klassischen Schutzziele der Informationssicherheit (CIA + Authentizität). Anhang I Teil I CRA verlangt, dass Produkte diese Eigenschaften über den gesamten Lebenszyklus hinweg wahren." },
       "firmware-update": { title: "Firmware, Update-Mechanismus, Signaturen", text: "Manipulationen an der Geräte-Firmware, am Mechanismus zur Verteilung von Updates oder an den kryptografischen Signaturen, mit denen die Authentizität von Updates geprüft wird, gelten als schwerwiegende Sicherheitsvorfälle im Sinne von Art. 14." },
       schadcode: { title: "Schadcode", text: "Software, die absichtlich entwickelt wurde, um unautorisierte Aktionen auszuführen (z. B. Malware, Ransomware, Backdoors). Einschleusung oder Ausführung von Schadcode im Produkt oder bei Nutzern gilt als schwerwiegender Vorfall." },
@@ -1264,6 +1304,8 @@
     const fristKenntnis = document.getElementById('fristKenntnis');
     const fristAbhilfe = document.getElementById('fristAbhilfe');
     const fristAbhilfeField = document.getElementById('fristAbhilfeField');
+    const fristMeldung = document.getElementById('fristMeldung');
+    const fristMeldungField = document.getElementById('fristMeldungField');
     const fristResult = document.getElementById('fristResult');
     const deDateFmt = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -1271,12 +1313,21 @@
       const typEl = document.querySelector('input[name="fristTyp"]:checked');
       const typ = typEl ? typEl.value : 'aktiv';
       fristAbhilfeField.style.display = typ === 'aktiv' ? '' : 'none';
+      fristMeldungField.style.display = typ === 'vorfall' ? '' : 'none';
       document.querySelectorAll('#fristTypGroup .radio-chip').forEach((chip) => {
         chip.classList.toggle('is-active', chip.querySelector('input').checked);
       });
     }
     document.querySelectorAll('input[name="fristTyp"]').forEach((r) => r.addEventListener('change', syncFristTypVisibility));
     syncFristTypVisibility();
+
+    // Kalendermonat addieren; fehlt der Tag im Zielmonat, gilt dessen letzter Tag (31.01. -> 28./29.02.)
+    function addOneMonth(date) {
+      const d = new Date(date.getTime());
+      d.setMonth(d.getMonth() + 1);
+      if (d.getDate() !== date.getDate()) d.setDate(0);
+      return d;
+    }
 
     function formatRemaining(ms) {
       const overdue = ms < 0;
@@ -1324,9 +1375,15 @@
               <div class="dl-remaining">Datum der Abhilfemaßnahme oben eintragen, um die genaue Frist zu berechnen</div>
             </div>`;
           }
+        } else if (fristMeldung.value) {
+          const abschluss = addOneMonth(new Date(fristMeldung.value));
+          abschlussHtml = renderDeadlineCard('Abschlussbericht (1 Monat nach 72h-Meldung)', abschluss);
         } else {
-          const abschluss = new Date(kenntnis.getTime() + 30 * 86400000);
-          abschlussHtml = renderDeadlineCard('Abschlussbericht (≈ 1 Monat nach Meldung)', abschluss);
+          abschlussHtml = `<div class="deadline-card">
+            <div class="dl-label">Abschlussbericht</div>
+            <div class="dl-date" style="font-size:14.5px;">Innerhalb eines Monats nach Übermittlung der 72h-Meldung</div>
+            <div class="dl-remaining">Datum der Übermittlung oben eintragen, um die genaue Frist zu berechnen. Bei Übermittlung erst zum Ende der 72h-Frist: ${deDateFmt.format(addOneMonth(meldung72h))}</div>
+          </div>`;
         }
 
         fristResult.innerHTML = renderDeadlineCard('24h-Frühwarnung', fruehwarnung) + renderDeadlineCard('72h-Meldung', meldung72h) + abschlussHtml;
@@ -1336,15 +1393,19 @@
 
     // ---------- Meldungstext-Generator ----------
     const genArt = document.getElementById('genArt');
+    const genTyp = document.getElementById('genTyp');
     function syncGenVisibility() {
       const art = genArt.value;
-      document.querySelectorAll('[data-gen-for]').forEach((el) => {
-        const list = el.dataset.genFor.split(' ');
-        el.style.display = list.includes(art) ? '' : 'none';
+      const typ = genTyp.value;
+      document.querySelectorAll('[data-gen-for], [data-gen-typ]').forEach((el) => {
+        const artOk = !el.dataset.genFor || el.dataset.genFor.split(' ').includes(art);
+        const typOk = !el.dataset.genTyp || el.dataset.genTyp === typ;
+        el.style.display = artOk && typOk ? '' : 'none';
       });
     }
     if (genArt) {
       genArt.addEventListener('change', syncGenVisibility);
+      genTyp.addEventListener('change', syncGenVisibility);
       syncGenVisibility();
     }
 
@@ -1395,12 +1456,21 @@
         const now = deDateFmt.format(new Date());
 
         let text = '';
-        if (art === 'fruehwarnung') {
-          text = `FRÜHWARNUNG NACH ART. 14 ABS. 2 CRA (24H)\nMeldung an: ENISA Single Reporting Platform / zuständiges nationales CSIRT\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}\nCVE (falls bekannt): ${cve}\n\nKurzbeschreibung:\n${beschreibung}\n\nHinweis: Diese Erstmeldung ist bewusst knapp gehalten (Art. 14 Abs. 2 CRA) – Ziel ist Geschwindigkeit, nicht Vollständigkeit. Eine detaillierte 72h-Meldung folgt.`;
+        if (genTyp.value === 'vorfall') {
+          const kopf = `Meldung über: ENISA Single Reporting Platform (an koordinierendes CSIRT und ENISA)\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}`;
+          if (art === 'fruehwarnung') {
+            text = `FRÜHWARNUNG NACH ART. 14 ABS. 4 BUCHST. A CRA (24H) – SCHWERWIEGENDER VORFALL\n${kopf}\nMitgliedstaaten der Bereitstellung (soweit bekannt): ${genVal('genStaaten')}\nVerdacht auf rechtswidrige oder böswillige Handlung: ${genVal('genVerdacht')}\n\nKurzbeschreibung:\n${beschreibung}\n\nHinweis: Diese Erstmeldung ist bewusst knapp gehalten (Art. 14 Abs. 4 CRA) – Ziel ist Geschwindigkeit, nicht Vollständigkeit. Eine detaillierte 72h-Meldung folgt.`;
+          } else if (art === '72h') {
+            text = `72H-MELDUNG NACH ART. 14 ABS. 4 BUCHST. B CRA – SCHWERWIEGENDER VORFALL\n${kopf}\nSensibilität der gemeldeten Informationen: ${genVal('genSensibel')}\n\nArt des Vorfalls:\n${beschreibung}\n\nBetroffene Systeme / Versionen:\n${betroffene}\n\nErste Bewertung / Auswirkungen:\n${auswirkung}\n\nErgriffene oder geplante Abhilfemaßnahmen:\n${abhilfe}\n\nMögliche Maßnahmen der Nutzer:\n${genVal('genNutzer')}\n\nHinweis: Der Abschlussbericht folgt innerhalb eines Monats nach Übermittlung dieser Meldung (Art. 14 Abs. 4 Buchst. c CRA).`;
+          } else {
+            text = `ABSCHLUSSBERICHT NACH ART. 14 ABS. 4 BUCHST. C CRA – SCHWERWIEGENDER VORFALL\n${kopf}\nSchweregrad: ${genVal('genSchweregrad')}\n\nAusführliche Beschreibung des Vorfalls:\n${beschreibung}\n\nBetroffene Systeme / Versionen:\n${betroffene}\n\nAuswirkungen:\n${auswirkung}\n\nArt der Bedrohung / wahrscheinliche Ursache:\n${ursache}\n\nGetroffene und laufende Abhilfemaßnahmen:\n${abhilfe}\n\nBestätigung: Betroffene Nutzer wurden informiert. [Ja/Nein – bitte ergänzen]`;
+          }
+        } else if (art === 'fruehwarnung') {
+          text = `FRÜHWARNUNG NACH ART. 14 ABS. 2 BUCHST. A CRA (24H)\nMeldung über: ENISA Single Reporting Platform (an koordinierendes CSIRT und ENISA)\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}\nCVE (falls bekannt): ${cve}\n\nKurzbeschreibung:\n${beschreibung}\n\nHinweis: Diese Erstmeldung ist bewusst knapp gehalten (Art. 14 Abs. 2 CRA) – Ziel ist Geschwindigkeit, nicht Vollständigkeit. Eine detaillierte 72h-Meldung folgt.`;
         } else if (art === '72h') {
-          text = `72H-MELDUNG NACH ART. 14 ABS. 2 CRA\nMeldung an: ENISA Single Reporting Platform / zuständiges nationales CSIRT\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}\nCVE-Kennung: ${cve}\nCVSS-Score: ${cvss}\n\nBeschreibung der Schwachstelle / des Vorfalls:\n${beschreibung}\n\nBetroffene Systeme / Versionen:\n${betroffene}\n\nAuswirkungen:\n${auswirkung}\n\nErgriffene oder geplante Abhilfemaßnahmen:\n${abhilfe}`;
+          text = `72H-MELDUNG NACH ART. 14 ABS. 2 BUCHST. B CRA\nMeldung über: ENISA Single Reporting Platform (an koordinierendes CSIRT und ENISA)\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}\nCVE-Kennung: ${cve}\nCVSS-Score: ${cvss}\n\nBeschreibung der Schwachstelle:\n${beschreibung}\n\nBetroffene Systeme / Versionen:\n${betroffene}\n\nAuswirkungen:\n${auswirkung}\n\nErgriffene oder geplante Abhilfemaßnahmen:\n${abhilfe}`;
         } else {
-          text = `ABSCHLUSSBERICHT NACH ART. 14 ABS. 3 CRA\nMeldung an: ENISA Single Reporting Platform / zuständiges nationales CSIRT\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}\nCVE-Kennung: ${cve}\nCVSS-Score: ${cvss}\n\nUrsachenanalyse:\n${ursache}\n\nUmgesetzte Behebung / Abhilfemaßnahmen:\n${abhilfe}\n\nBestätigung: Betroffene Nutzer wurden informiert. [Ja/Nein – bitte ergänzen]`;
+          text = `ABSCHLUSSBERICHT NACH ART. 14 ABS. 2 BUCHST. C CRA\nMeldung über: ENISA Single Reporting Platform (an koordinierendes CSIRT und ENISA)\nErstellt am: ${now}\n\nProdukt / Modell / Version: ${produkt}\nHersteller: ${hersteller}\nCVE-Kennung: ${cve}\nCVSS-Score: ${cvss}\n\nUrsachenanalyse:\n${ursache}\n\nUmgesetzte Behebung / Abhilfemaßnahmen:\n${abhilfe}\n\nBestätigung: Betroffene Nutzer wurden informiert. [Ja/Nein – bitte ergänzen]`;
         }
 
         document.getElementById('genOutput').textContent = text;
