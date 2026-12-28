@@ -44,4 +44,4 @@ open index.html   # oder im Browser öffnen
 
 ## Rechtlicher Hinweis
 
-Rechtsstand: Verordnung (EU) 2024/2847 · Redaktionsstand Juli 2026. Diese Übersicht dient ausschließlich der Orientierung und **ersetzt keine Rechtsberatung**.
+Rechtsstand: Verordnung (EU) 2024/2847 · Redaktionsstand Juli 2026; Digital Omnibus, Normen und notifizierte Stellen: Dezember 2026. Diese Übersicht dient ausschließlich der Orientierung und **ersetzt keine Rechtsberatung**.
